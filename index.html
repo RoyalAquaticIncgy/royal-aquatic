@@ -6,7 +6,11 @@
 <title>Royal Aquatic</title>
 <meta name="description" content="Book swim sessions, register learners and track sessions left with Royal Aquatic Inc.">
 <meta name="theme-color" content="#0e2e5c">
-<link rel="icon" href="logo.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Royal Aquatic">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -98,7 +102,7 @@ nav svg{width:24px;height:24px}
 /* ---------- language ---------- */
 const L10N={
 en:{
-guest:'Browse as guest',guestNote:'You are browsing as a guest. Sign up to register a learner, book sessions or send a request.',guestNeed:'Please sign up or log in first.',pilot:'Pilot version',mgmtShort:'Staff',tagline:'Experience Swimming like royalty.',signup:'Sign up',login:'Log in',logout:'Log out',contact:'Contact us',back:'Back',management:'Management',customerView:'Customer view',refresh:'Refresh',
+guest:'Browse as guest',guestNote:'You are browsing as a guest. Sign up to register a learner, book sessions or send a request.',guestNeed:'Please sign up or log in first.',install:'Add app to home screen',iosInstall:'On iPhone: tap the Share button, then "Add to Home Screen".',pilot:'Pilot version',mgmtShort:'Staff',tagline:'Experience Swimming like royalty.',signup:'Sign up',login:'Log in',logout:'Log out',contact:'Contact us',back:'Back',management:'Management',customerView:'Customer view',refresh:'Refresh',
 notConnected:'This app is not connected to its database yet. Add the Supabase Project URL and anon key to config.js.',
 createAccount:'Create your account',createSub:'You can add your children or yourself as learners next.',fullName:'Full name',phone:'Phone number',phoneShort:'Phone',email:'Email',password:'Password',pwHint:'At least 6 characters',
 forgot:'Forgot password?',resetTitle:'Reset your password',resetSub:'We will email you a link to set a new password.',sendLink:'Send reset link',linkSent:'Check your email for the reset link.',
@@ -142,7 +146,7 @@ reqTypes:{lifeguard:'Lifeguard service',pool:'Pool cleaning quote',org_School:'S
 levels:{Beginner:'Beginner',Intermediate:'Intermediate',Advanced:'Advanced'},
 dow:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],locale:'en-GB'},
 es:{
-guest:'Ver como invitado',guestNote:'Está navegando como invitado. Cree una cuenta para registrar un alumno, reservar sesiones o enviar una solicitud.',guestNeed:'Primero cree una cuenta o inicie sesión.',pilot:'Versión piloto',mgmtShort:'Admin',tagline:'Experimente la natación como la realeza.',signup:'Crear cuenta',login:'Iniciar sesión',logout:'Cerrar sesión',contact:'Contáctenos',back:'Volver',management:'Administración',customerView:'Vista de cliente',refresh:'Actualizar',
+guest:'Ver como invitado',guestNote:'Está navegando como invitado. Cree una cuenta para registrar un alumno, reservar sesiones o enviar una solicitud.',guestNeed:'Primero cree una cuenta o inicie sesión.',install:'Agregar la app a la pantalla de inicio',iosInstall:'En iPhone: toque el botón Compartir y luego "Agregar a pantalla de inicio".',pilot:'Versión piloto',mgmtShort:'Admin',tagline:'Experimente la natación como la realeza.',signup:'Crear cuenta',login:'Iniciar sesión',logout:'Cerrar sesión',contact:'Contáctenos',back:'Volver',management:'Administración',customerView:'Vista de cliente',refresh:'Actualizar',
 notConnected:'Esta aplicación aún no está conectada a su base de datos. Agregue la URL del proyecto de Supabase y la clave anon en config.js.',
 createAccount:'Cree su cuenta',createSub:'Después podrá agregar a sus hijos o a usted mismo como alumnos.',fullName:'Nombre completo',phone:'Número de teléfono',phoneShort:'Teléfono',email:'Correo electrónico',password:'Contraseña',pwHint:'Al menos 6 caracteres',
 forgot:'¿Olvidó su contraseña?',resetTitle:'Restablecer contraseña',resetSub:'Le enviaremos un enlace por correo para crear una nueva contraseña.',sendLink:'Enviar enlace',linkSent:'Revise su correo para ver el enlace.',
@@ -338,7 +342,7 @@ function welcome(){
   ${errP()}<button type="submit">${t('login')}</button><button type="button" class="link" data-a="forgot" style="width:100%;margin-top:8px">${t('forgot')}</button><button type="button" class="link" data-a="back" style="width:100%">${t('back')}</button></form></main>`;
   return `<div class="welcome"><img src="logo.png" alt="Royal Aquatic Inc."><p class="sub" style="font-size:17px" id="tagline">${t('tagline')}</p>${langSwitch()}
   ${connected?'':`<p class="notice" id="not-connected">${t('notConnected')}</p>`}
-  <div class="acts"><button data-a="signup" ${connected?'':'disabled'}>${t('signup')}</button><button class="ghost" data-a="login" ${connected?'':'disabled'}>${t('login')}</button><button class="ghost" data-a="guest" ${connected?'':'disabled'}>${t('guest')}</button><button class="link" data-a="contact" style="width:100%">${t('contact')}</button></div></div>`;
+  <div class="acts"><button data-a="signup" ${connected?'':'disabled'}>${t('signup')}</button><button class="ghost" data-a="login" ${connected?'':'disabled'}>${t('login')}</button><button class="ghost" data-a="guest" ${connected?'':'disabled'}>${t('guest')}</button><button class="link" data-a="contact" style="width:100%">${t('contact')}</button>${installUI()}</div></div>`;
 }
 
 function vBook(){
@@ -665,6 +669,15 @@ app.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,v=k=
   if(f.id==='f-prog'){if(await upd('learners',f.dataset.id,{level:v('pg-level'),working_on:v('pg-work'),next_level:v('pg-next'),notes:v('pg-notes'),eval_date:v('pg-eval')||null,next_payment:v('pg-pay')||null})){toast(t('progressSaved'));S.edit=null;await loadAll()}return}
 });
 
+/* ---------- install on home screen ---------- */
+let deferredInstall=null;
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent);
+function installUI(){if(isStandalone())return '';if(deferredInstall)return `<button class="ghost" data-a="install">${t('install')}</button>`;if(isIOS())return `<p class="note" style="text-align:center">${esc(t('iosInstall'))}</p>`;return ''}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;render()});
+addEventListener('appinstalled',()=>{deferredInstall=null;render()});
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+app.addEventListener('click',async e=>{const el=e.target.closest('[data-a="install"]');if(!el||!deferredInstall)return;deferredInstall.prompt();try{await deferredInstall.userChoice}catch(x){}deferredInstall=null;render()});
 /* ---------- boot ---------- */
 render();
 if(sb){
