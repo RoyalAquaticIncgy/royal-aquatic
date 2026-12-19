@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Royal Aquatic</title>
+<meta name="description" content="Book swim sessions, register learners and track sessions left with Royal Aquatic Inc.">
+<meta name="theme-color" content="#0e2e5c">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f9fd,#0b1726);--card:light-dark(#fff,#12233a);--ink:light-dark(#0e2e5c,#e6eef8);--sub:light-dark(#4a6380,#a9bdd6);--line:light-dark(#d5e3f0,#24405f);--blue:#2272b8;--navy:#0e2e5c;--soft:light-dark(#eaf3fb,#183253);--warn:light-dark(#fff4e5,#3a2a12);--warnink:light-dark(#8a4b00,#f5c98b);--ok:light-dark(#e7f6ec,#123222);--okink:light-dark(#1d6b38,#8fd8a8);--red:light-dark(#b42318,#ff8a80)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+#app{max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:12px max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px));padding-top:calc(12px + env(safe-area-inset-top,0px));display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:0;z-index:5}
+header img{height:26px;width:auto;max-width:44%;object-fit:contain;object-position:left}
+header .row{gap:4px;flex-wrap:nowrap}header .row button{font-size:13px;white-space:nowrap}header .row button.small{padding:0 10px}
+@media(prefers-color-scheme:dark){header img,.welcome img{filter:brightness(1.6)}}
+main{flex:1;padding:16px max(16px,env(safe-area-inset-left,0px)) 110px}
+h1{font-size:24px;line-height:1.15;margin:4px 0 4px}
+h2{font-size:17px;margin:18px 0 8px}
+p{margin:0 0 8px}
+.sub{color:var(--sub);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.hero{background:var(--navy);color:#fff;border:0}
+.hero .sub{color:#c9dcf0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;margin-bottom:12px}
+input,select,textarea{font:16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:46px;width:100%}
+textarea{min-height:70px;resize:vertical}
+input[type=checkbox],input[type=radio]{width:22px;height:22px;min-height:0;accent-color:var(--blue);flex:none;margin:0}
+.check{flex-direction:row;align-items:flex-start;font-weight:500;line-height:1.4}
+button,.btn{font:600 16px Inter,system-ui,sans-serif;border:0;border-radius:14px;min-height:48px;padding:0 16px;background:var(--blue);color:#fff;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}
+button[disabled]{opacity:.5;cursor:default}
+button.ghost,.btn.ghost{background:transparent;color:var(--blue);border:2px solid var(--blue)}
+button.small,.btn.small{min-height:40px;font-size:14px;width:auto;padding:0 14px;border-radius:12px}
+button.link{background:none;color:var(--blue);min-height:40px;width:auto;padding:0 4px}
+button.danger{background:transparent;color:var(--red);border:1.5px solid var(--red)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #7fb5e6;outline-offset:2px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chip{width:auto;min-height:44px;padding:0 16px;border-radius:22px;background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:500;font-size:14px}
+.chip.on{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:700}
+.pill{font-size:12px;font-weight:600;background:var(--soft);color:var(--ink);border-radius:10px;padding:3px 9px;white-space:nowrap}
+.pill.warn{background:var(--warn);color:var(--warnink)}.pill.ok{background:var(--ok);color:var(--okink)}
+.badge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;border-radius:10px;background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:0 6px;margin-left:6px}
+.bar{height:7px;border-radius:4px;background:var(--soft);overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--blue)}
+.price{font-weight:700;color:var(--blue)}
+.list>div{padding:11px 0;border-bottom:1px solid var(--line)}.list>div:last-child{border:0}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
+.day{flex:none;width:62px;min-height:64px;border-radius:12px;background:var(--card);color:var(--ink);border:1px solid var(--line);font-size:12px;font-weight:500;flex-direction:column;line-height:1.3}
+.day b{font-size:18px}.day.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.day.closed{opacity:.6;text-decoration:line-through}.day.closed.on{opacity:1;text-decoration:none;background:var(--red);border-color:var(--red)}
+.notice-card{border:2px solid var(--blue);background:var(--soft)}.bellbtn{position:relative;background:none;color:var(--ink);width:44px;min-height:44px;padding:0}.bellbtn .badge{position:absolute;top:2px;right:0;margin:0}
+.slot{display:flex;justify-content:space-between;align-items:center;width:100%;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px;font-weight:600;min-height:54px;text-align:left}
+.slot.on{border:2px solid var(--blue)}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;background:var(--soft);border-radius:12px;padding:4px;margin-bottom:14px}
+.seg button{min-height:40px;background:transparent;color:var(--sub);font-size:14px}.seg button.on{background:var(--card);color:var(--ink)}
+.box{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:14px;margin:8px 0}
+.note{font-size:13px;color:var(--sub);margin:6px 0 12px}
+.banner{background:var(--warn);color:var(--warnink);font-size:13px;padding:6px max(16px,env(safe-area-inset-left,0px));text-align:center}
+.msg{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom,0px));background:var(--navy);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:20;max-width:90vw}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);z-index:10;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+nav button{background:none;color:var(--sub);flex-direction:column;gap:3px;font-size:11px;font-weight:500;line-height:1.2;min-height:62px;padding:6px 2px;border-radius:0}
+nav button.on{color:var(--blue);font-weight:700}
+nav svg{width:24px;height:24px}
+.welcome{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:18px;padding:40px max(24px,env(safe-area-inset-left,0px));text-align:center;background:linear-gradient(180deg,var(--bg) 55%,var(--soft))}
+.welcome img{width:min(340px,86vw)}
+.welcome .acts{width:100%;max-width:360px;display:flex;flex-direction:column;gap:12px}
+.lang{display:inline-grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--soft);border-radius:12px;padding:4px}
+.lang button{min-height:40px;width:auto;padding:0 16px;background:transparent;color:var(--sub);font-size:14px;border-radius:9px}
+.lang button.on{background:var(--card);color:var(--ink)}
+.empty{text-align:center;padding:28px 12px;color:var(--sub)}
+.err{color:var(--red);font-size:14px;margin:-4px 0 10px}
+.notice{background:var(--warn);color:var(--warnink);border-radius:12px;padding:12px;font-size:14px;max-width:360px}
+.quote{background:#fff;color:#0e2e5c;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:12px}
+.quote img{width:220px;max-width:70%}
+.quote table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+.quote td{padding:7px 0;border-bottom:1px solid #d5e3f0;vertical-align:top}
+.quote td:last-child{text-align:right;font-weight:600}
+.quote .tot td{border:0;font-size:18px;font-weight:700;padding-top:12px}
+.quote .qsub{color:#4a6380;font-size:13px}
+.stack{display:flex;flex-direction:column;gap:10px}
+@media print{body{background:#fff}header,nav,.banner,.noprint,.msg{display:none!important}main{padding:0}.quote{border:0;padding:0}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+<script src="config.js"></script>
+</head>
+<body>
+<div id="app"><div class="welcome"><img src="logo.png" alt="Royal Aquatic Inc."><p class="sub">Loading…</p></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<script>
+{
+/* ---------- language ---------- */
+const L10N={
+en:{
+pilot:'Pilot version',mgmtShort:'Staff',tagline:'Experience Swimming like royalty.',signup:'Sign up',login:'Log in',logout:'Log out',contact:'Contact us',back:'Back',management:'Management',customerView:'Customer view',refresh:'Refresh',
+notConnected:'This app is not connected to its database yet. Add the Supabase Project URL and anon key to config.js.',
+createAccount:'Create your account',createSub:'You can add your children or yourself as learners next.',fullName:'Full name',phone:'Phone number',phoneShort:'Phone',email:'Email',password:'Password',pwHint:'At least 6 characters',
+forgot:'Forgot password?',resetTitle:'Reset your password',resetSub:'We will email you a link to set a new password.',sendLink:'Send reset link',linkSent:'Check your email for the reset link.',
+newPwTitle:'Set a new password',newPw:'New password',savePw:'Save password',pwSaved:'Password updated.',
+checkEmail:'Account created. Check your email to confirm, then log in.',badLogin:'Email or password is not right.',emailTaken:'That email already has an account. Log in instead.',genericErr:'Something went wrong. Try again.',
+tabs:{book:'Book Session',packages:'Available Packages',register:'Register a Learner',shop:'Shop & Services',account:'Account'},
+bookTitle:'Book a session',registerFirst:'Register a learner first, then you can book sessions.',registerLearner:'Register a learner',
+comingUp:'Coming up on your days',isComing:(n,w,tm)=>`Is ${n} coming ${w} at ${tm}?`,today:'today',yesUses:n=>`Saying yes books the class and uses 1 session (${n} left).`,yesComing:'Yes, coming',notThisTime:'Not this time',
+whoSwims:'Who is swimming?',sessionsRemaining:n=>`${n}'s sessions remaining`,of:'of',each:'each',paymentWaiting:'A payment is waiting for confirmation. Sessions are added once staff confirm it.',
+noLeft:n=>`${n} has no sessions left.`,buySessions:'Buy sessions',chooseDay:'Choose a day',availTimes:'Available times',booked:'booked',pickTime:'Pick a time',bookBtn:(n,d,tm)=>`Book ${n} · ${d}, ${tm}`,
+upcomingFor:n=>`Upcoming for ${n}`,cancel:'Cancel',
+pkgTitle:'Available packages',pkgSub:'Read what each package includes. You pick your package when you register a learner. Prices in Guyana dollars.',bMonthly:'$15,000 a month or $45,000 in full',
+regTitle:'Register a learner',regSub:'Add a child or student to your account. Learners must be 2 years or older.',learnerName:"Learner's full name",dob:'Date of birth',gender:'Gender',select:'Select',female:'Female',male:'Male',
+level:'Swimming level',package:'Package',viewAll:'View all',choosePkg:'Choose a package',prefDays:'Preferred days',prefTime:'Preferred time',chooseTime:'Choose a time',medical:'Medical conditions or allergies',medicalPh:'e.g. asthma, none',
+emergency:'Emergency contact',namePh:'Name',terms:'I am the parent or guardian and agree to the Learner Terms and Conditions.',termsLater:'(Terms to be added.)',photo:'I allow Royal Aquatic Inc. to take photos of my learner for promotional use.',
+regBtn:'Register and see quotation',tooYoung:'Learners must be 2 years or older.',needPkg:'Choose a package.',
+payTitle:'How to pay',sessions:'sessions',monthly:'Monthly · $15,000',full:'Full · $45,000',extraStudents:'Additional students',extraEach:'(+$2,500 each)',fewer:'Fewer',more:'More',chooseHow:"Choose how you'll pay",
+mmg:'MMG',bank:'Bank transfer',cash:'Cash',sendTo:a=>`Send <b>${a}</b> to MMG number <b>[MMG number to be added]</b>`,name:'Name',mmgId:'MMG transaction ID',mmgPh:'From your MMG message',
+bankName:'Bank',accName:'Account name',accNo:'Account number',toAdd:'[to be added]',bankRef:"Use the learner's name as the reference.",transferRef:'Transfer reference',transferPh:'Reference or receipt number',
+cashText:"Pay at the pool's front desk before your first session. Staff will mark it paid.",payNote:'Sessions are added to your account once our team confirms your payment.',paidBtn:"I've paid, send for confirmation",needRef:'Add the transaction ID or reference',paySent:'Sent. We will confirm your payment soon.',
+shopSvc:'Shop & services',shop:'Shop',services:'Services',order:'Order',soldOut:'Sold out',comingSoon:'Products are coming soon: goggles, swim caps, fins and pool supplies.',reserved:n=>`${n} reserved. Pay and collect at the front desk.`,
+lifeguard:'Lifeguard service',lgSub:'Covers 3 hours. Each additional hour is $3,000.',date:'Date',startTime:'Start time',location:'Location',locPh:'Address of the pool or event',extraHours:'Extra hours',hoursTotal:n=>`${n} hours in total`,bookLifeguard:'Book a lifeguard',
+poolCleaning:'Pool cleaning',byQuote:'By quotation',pcSub:"The price depends on your pool's size and condition. Tell us about it and we'll send a quote.",poolLoc:'Pool location',poolDet:'Pool size and details',poolPh:'e.g. 10 m × 5 m, green water',requestQuote:'Request a quote',
+orgTitle:'School and corporate classes',orgSub:'Swimming classes for your school or company group.',type:'Type',school:'School',company:'Company',orgName:'School or company name',swimmers:'Number of swimmers',contactPhone:'Contact phone',
+lgSent:'Lifeguard request sent. We will confirm with you.',quoteSent:'Quote request sent.',
+contactSub:'Questions about lessons, payments or services? Reach us any way below.',whatsapp:'WhatsApp',hours:'Pool hours',hoursText:'Mon–Fri 3–6 PM<br>Tue &amp; Thu 11 AM–12 PM<br>Sat 10 AM–3 PM',chatWa:'Chat on WhatsApp',callUs:'Call us',sendMsg:'Send us a message',yourName:'Your name',about:'About',
+topics:{general:'General question',booking:'Booking',payment:'Payment',shop:'Shop order',other:'Something else'},message:'Message',msgPh:'How can we help?',sendMessage:'Send message',msgSent:'Message sent. We will get back to you soon.',
+myAccount:'My account',myLearners:'My learners',addLearner:'+ Add learner',left:'left',paidFor:'Paid for',nextPayment:'Next payment',whenRunOut:'When sessions run out',workingOn:'Working on',nextLevel:'Next level',evalDate:'Estimated evaluation',setByCoach:'Set by coach',coachNotes:"Coach's notes",buyMore:'Buy more sessions',viewQuote:'View quotation',noLearners:'No learners yet.',
+payHistory:'Payment history',noPayments:'No payments yet.',paid:'Paid',waiting:'Waiting',declined:'Declined',shopOrders:'Shop orders',collected:'Collected',payAtDesk:'Pay at desk',language:'Language',
+noSessions:'No sessions left',alreadyBooked:'Already booked for that time',bookedToast:(n,d,tm)=>`${n} is booked for ${d}, ${tm}`,yesToast:n=>`Thanks! ${n} is booked. 1 session used.`,noToast:n=>`Got it, ${n} is skipping this one. No session used.`,noLeftBuy:'No sessions left. Buy more sessions first.',cancelled:'Booking cancelled. The session is back on the balance.',
+quoteTitle:'Quotation',quoteNo:'Quote no.',learner:'Learner',parent:'Parent',sessionLen:'Session length',priceL:'Price',total:'Total (GYD)',monthX3:'$15,000 × 3 months',orFull:'or $45,000 paid in full',baseClass:'Private class',extraLine:n=>`${n} additional student(s) × $2,500`,
+payOptions:'Payment options',payOptText:'MMG, bank transfer, or cash at the front desk.',contactLine:'+592 644 0534 (phone and WhatsApp) · royalswimming@gmail.com',continuePay:'Continue to payment',printPdf:'Print or save as PDF',shareWa:'Share on WhatsApp',quoteNote:'Sessions are added once payment is confirmed.',
+st:{regs:'New registrations',today:'Today',pay:'Payments',learn:'Learners',notes:'Notices',stock:'Stock',req:'Requests'},registered:'Registered',photoOk:'Photo consent: yes',photoNo:'Photo consent: no',markSeen:'Mark as seen',seen:'Seen',newPill:'New',sendQuoteWa:'Send quote on WhatsApp',noRegs:'No registrations yet.',regsNote:'New sign-ups appear here. The badge counts ones from the last 7 days not yet marked as seen.',
+autoList:'In the live app, this list goes to staff automatically at 2:00 PM each day.',expected:'expected',copyList:'Copy list',attended:'Attended',noShow:'No-show',bookedPill:'Booked',age:'age',
+noneBooked:'No swimmers booked for this day.',confirmPaid:'Confirm paid',decline:'Decline',ref:'ref',noPending:'No payments waiting.',performance:'Performance notes',perfPh:'How the learner is doing',skillPh:'Skill (list to be added)',save:'Save',prefers:'prefers',anyDay:'any day',updateProgress:'Update progress',noLearnersYet:'No learners registered yet.',
+addProduct:'Add a product',productName:'Product name',productPh:'e.g. Kids goggles',category:'Category',swimGear:'Swim gear',poolSupplies:'Pool supplies',priceD:'Price ($)',inStock:'In stock',alertAt:'Alert when stock is at',addToShop:'Add to shop',ordersHand:'Orders to hand over',paidCollected:'Paid & collected',stockH:'Stock',sold:'sold',noProducts:'No products yet. Add your first one above.',removeOne:'Remove one',addOne:'Add one',
+handled:'Handled',new:'New',from:'From',markHandled:'Mark handled',noRequests:'No service requests yet.',confirmedToast:'Payment confirmed. Sessions added.',progressSaved:'Progress saved.',productAdded:'Product added to the shop.',copied:'List copied. Paste it into WhatsApp or email.',copyFail:'Copy is not available here',
+listHead:'Royal Aquatic · expected swimmers',medicalL:'Medical',
+notices:'Notices',noticesSub:'Post news for parents: pool closures, holidays or schedule changes. Parents see it at the top of the app.',noticeTitle:'Title',noticeTitlePh:'e.g. Pool closed for maintenance',noticeMsg:'Message',noticeMsgPh:'What parents need to know',closedCheck:'The pool is closed on a day',closedOn:'Closed on',postNotice:'Post notice',noticePosted:'Notice posted.',cancelledN:n=>`${n} booking(s) on that day were cancelled and the sessions went back to families.`,removeN:'Remove',noNotices:'No notices posted.',copyWa:'Copy for WhatsApp',noticeCopied:'Notice copied. Paste it in the parents\' WhatsApp group.',poolClosed:'Pool closed',poolClosedSub:'No classes on this day. Please choose another day.',closedTag:'Closed',bell:'Notices',posted:'Posted',
+reqTypes:{lifeguard:'Lifeguard service',pool:'Pool cleaning quote',org_School:'School classes quote',org_Company:'Company classes quote'},msgType:'Message',
+levels:{Beginner:'Beginner',Intermediate:'Intermediate',Advanced:'Advanced'},
+dow:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],locale:'en-GB'},
+es:{
+pilot:'Versión piloto',mgmtShort:'Admin',tagline:'Experimente la natación como la realeza.',signup:'Crear cuenta',login:'Iniciar sesión',logout:'Cerrar sesión',contact:'Contáctenos',back:'Volver',management:'Administración',customerView:'Vista de cliente',refresh:'Actualizar',
+notConnected:'Esta aplicación aún no está conectada a su base de datos. Agregue la URL del proyecto de Supabase y la clave anon en config.js.',
+createAccount:'Cree su cuenta',createSub:'Después podrá agregar a sus hijos o a usted mismo como alumnos.',fullName:'Nombre completo',phone:'Número de teléfono',phoneShort:'Teléfono',email:'Correo electrónico',password:'Contraseña',pwHint:'Al menos 6 caracteres',
+forgot:'¿Olvidó su contraseña?',resetTitle:'Restablecer contraseña',resetSub:'Le enviaremos un enlace por correo para crear una nueva contraseña.',sendLink:'Enviar enlace',linkSent:'Revise su correo para ver el enlace.',
+newPwTitle:'Cree una nueva contraseña',newPw:'Nueva contraseña',savePw:'Guardar contraseña',pwSaved:'Contraseña actualizada.',
+checkEmail:'Cuenta creada. Revise su correo para confirmarla y luego inicie sesión.',badLogin:'El correo o la contraseña no son correctos.',emailTaken:'Ese correo ya tiene una cuenta. Inicie sesión.',genericErr:'Algo salió mal. Inténtelo de nuevo.',
+tabs:{book:'Reservar sesión',packages:'Paquetes disponibles',register:'Registrar alumno',shop:'Tienda y servicios',account:'Mi cuenta'},
+bookTitle:'Reservar una sesión',registerFirst:'Primero registre a un alumno y luego podrá reservar sesiones.',registerLearner:'Registrar alumno',
+comingUp:'Próximas clases en sus días',isComing:(n,w,tm)=>`¿${n} viene ${w} a las ${tm}?`,today:'hoy',yesUses:n=>`Al decir sí se reserva la clase y se usa 1 sesión (quedan ${n}).`,yesComing:'Sí, viene',notThisTime:'Esta vez no',
+whoSwims:'¿Quién va a nadar?',sessionsRemaining:n=>`Sesiones restantes de ${n}`,of:'de',each:'cada una',paymentWaiting:'Hay un pago esperando confirmación. Las sesiones se agregan cuando el personal lo confirme.',
+noLeft:n=>`A ${n} no le quedan sesiones.`,buySessions:'Comprar sesiones',chooseDay:'Elija un día',availTimes:'Horarios disponibles',booked:'reservados',pickTime:'Elija un horario',bookBtn:(n,d,tm)=>`Reservar para ${n} · ${d}, ${tm}`,
+upcomingFor:n=>`Próximas clases de ${n}`,cancel:'Cancelar',
+pkgTitle:'Paquetes disponibles',pkgSub:'Vea lo que incluye cada paquete. El paquete se elige al registrar a un alumno. Precios en dólares guyaneses.',bMonthly:'$15,000 al mes o $45,000 completo',
+regTitle:'Registrar alumno',regSub:'Agregue a un niño o estudiante a su cuenta. Los alumnos deben tener 2 años o más.',learnerName:'Nombre completo del alumno',dob:'Fecha de nacimiento',gender:'Sexo',select:'Seleccione',female:'Femenino',male:'Masculino',
+level:'Nivel de natación',package:'Paquete',viewAll:'Ver todos',choosePkg:'Elija un paquete',prefDays:'Días preferidos',prefTime:'Horario preferido',chooseTime:'Elija un horario',medical:'Condiciones médicas o alergias',medicalPh:'p. ej. asma, ninguna',
+emergency:'Contacto de emergencia',namePh:'Nombre',terms:'Soy el padre, la madre o el tutor y acepto los Términos y Condiciones del Alumno.',termsLater:'(Términos por agregar.)',photo:'Autorizo a Royal Aquatic Inc. a tomar fotos de mi alumno con fines promocionales.',
+regBtn:'Registrar y ver cotización',tooYoung:'Los alumnos deben tener 2 años o más.',needPkg:'Elija un paquete.',
+payTitle:'Cómo pagar',sessions:'sesiones',monthly:'Mensual · $15,000',full:'Completo · $45,000',extraStudents:'Estudiantes adicionales',extraEach:'(+$2,500 cada uno)',fewer:'Menos',more:'Más',chooseHow:'Elija cómo va a pagar',
+mmg:'MMG',bank:'Transferencia bancaria',cash:'Efectivo',sendTo:a=>`Envíe <b>${a}</b> al número MMG <b>[número MMG por agregar]</b>`,name:'Nombre',mmgId:'ID de transacción MMG',mmgPh:'Del mensaje de MMG',
+bankName:'Banco',accName:'Titular de la cuenta',accNo:'Número de cuenta',toAdd:'[por agregar]',bankRef:'Use el nombre del alumno como referencia.',transferRef:'Referencia de la transferencia',transferPh:'Número de referencia o de recibo',
+cashText:'Pague en la recepción de la piscina antes de su primera sesión. El personal lo marcará como pagado.',payNote:'Las sesiones se agregan a su cuenta cuando nuestro equipo confirme el pago.',paidBtn:'Ya pagué, enviar para confirmar',needRef:'Agregue el ID de transacción o la referencia',paySent:'Enviado. Pronto confirmaremos su pago.',
+shopSvc:'Tienda y servicios',shop:'Tienda',services:'Servicios',order:'Pedir',soldOut:'Agotado',comingSoon:'Pronto tendremos productos: gafas, gorros de natación, aletas y artículos para piscinas.',reserved:n=>`${n} reservado. Pague y recoja en la recepción.`,
+lifeguard:'Servicio de salvavidas',lgSub:'Cubre 3 horas. Cada hora adicional cuesta $3,000.',date:'Fecha',startTime:'Hora de inicio',location:'Lugar',locPh:'Dirección de la piscina o del evento',extraHours:'Horas adicionales',hoursTotal:n=>`${n} horas en total`,bookLifeguard:'Reservar salvavidas',
+poolCleaning:'Limpieza de piscinas',byQuote:'Según cotización',pcSub:'El precio depende del tamaño y estado de su piscina. Cuéntenos y le enviaremos una cotización.',poolLoc:'Ubicación de la piscina',poolDet:'Tamaño y detalles de la piscina',poolPh:'p. ej. 10 m × 5 m, agua verde',requestQuote:'Pedir cotización',
+orgTitle:'Clases para escuelas y empresas',orgSub:'Clases de natación para su escuela o grupo de empresa.',type:'Tipo',school:'Escuela',company:'Empresa',orgName:'Nombre de la escuela o empresa',swimmers:'Número de nadadores',contactPhone:'Teléfono de contacto',
+lgSent:'Solicitud de salvavidas enviada. Le confirmaremos.',quoteSent:'Solicitud de cotización enviada.',
+contactSub:'¿Preguntas sobre clases, pagos o servicios? Comuníquese con nosotros como prefiera.',whatsapp:'WhatsApp',hours:'Horario de la piscina',hoursText:'Lun–Vie 3–6 p. m.<br>Mar y Jue 11 a. m.–12 p. m.<br>Sáb 10 a. m.–3 p. m.',chatWa:'Escribir por WhatsApp',callUs:'Llamar',sendMsg:'Envíenos un mensaje',yourName:'Su nombre',about:'Tema',
+topics:{general:'Pregunta general',booking:'Reservas',payment:'Pagos',shop:'Pedido de la tienda',other:'Otro'},message:'Mensaje',msgPh:'¿En qué podemos ayudarle?',sendMessage:'Enviar mensaje',msgSent:'Mensaje enviado. Le responderemos pronto.',
+myAccount:'Mi cuenta',myLearners:'Mis alumnos',addLearner:'+ Agregar alumno',left:'restantes',paidFor:'Pagadas',nextPayment:'Próximo pago',whenRunOut:'Cuando se acaben las sesiones',workingOn:'Trabajando en',nextLevel:'Siguiente nivel',evalDate:'Evaluación estimada',setByCoach:'Lo define el instructor',coachNotes:'Notas del instructor',buyMore:'Comprar más sesiones',viewQuote:'Ver cotización',noLearners:'Aún no hay alumnos.',
+payHistory:'Historial de pagos',noPayments:'Aún no hay pagos.',paid:'Pagado',waiting:'En espera',declined:'Rechazado',shopOrders:'Pedidos de la tienda',collected:'Recogido',payAtDesk:'Pagar en recepción',language:'Idioma',
+noSessions:'No quedan sesiones',alreadyBooked:'Ya hay una reserva a esa hora',bookedToast:(n,d,tm)=>`${n} tiene reserva para ${d}, ${tm}`,yesToast:n=>`¡Gracias! ${n} tiene su reserva. Se usó 1 sesión.`,noToast:n=>`Entendido, ${n} no vendrá esta vez. No se usó ninguna sesión.`,noLeftBuy:'No quedan sesiones. Compre más primero.',cancelled:'Reserva cancelada. La sesión vuelve a su saldo.',
+quoteTitle:'Cotización',quoteNo:'Cotización n.º',learner:'Alumno',parent:'Padre/madre',sessionLen:'Duración de cada sesión',priceL:'Precio',total:'Total (GYD)',monthX3:'$15,000 × 3 meses',orFull:'o $45,000 en un solo pago',baseClass:'Clase privada',extraLine:n=>`${n} estudiante(s) adicional(es) × $2,500`,
+payOptions:'Formas de pago',payOptText:'MMG, transferencia bancaria o efectivo en la recepción.',contactLine:'+592 644 0534 (teléfono y WhatsApp) · royalswimming@gmail.com',continuePay:'Continuar al pago',printPdf:'Imprimir o guardar como PDF',shareWa:'Compartir por WhatsApp',quoteNote:'Las sesiones se agregan cuando se confirma el pago.',
+st:{regs:'Nuevas inscripciones',today:'Hoy',pay:'Pagos',learn:'Alumnos',notes:'Avisos',stock:'Inventario',req:'Solicitudes'},registered:'Inscrito el',photoOk:'Permiso de fotos: sí',photoNo:'Permiso de fotos: no',markSeen:'Marcar como visto',seen:'Visto',newPill:'Nuevo',sendQuoteWa:'Enviar cotización por WhatsApp',noRegs:'Aún no hay inscripciones.',regsNote:'Las nuevas inscripciones aparecen aquí. El número cuenta las de los últimos 7 días que aún no se han marcado como vistas.',
+autoList:'En la aplicación final, esta lista se enviará al personal automáticamente a las 2:00 p. m. cada día.',expected:'esperados',copyList:'Copiar lista',attended:'Asistió',noShow:'No asistió',bookedPill:'Reservado',age:'edad',
+noneBooked:'No hay nadadores reservados para este día.',confirmPaid:'Confirmar pago',decline:'Rechazar',ref:'ref.',noPending:'No hay pagos en espera.',performance:'Notas de desempeño',perfPh:'Cómo va el alumno',skillPh:'Habilidad (lista por agregar)',save:'Guardar',prefers:'prefiere',anyDay:'cualquier día',updateProgress:'Actualizar progreso',noLearnersYet:'Aún no hay alumnos registrados.',
+addProduct:'Agregar un producto',productName:'Nombre del producto',productPh:'p. ej. Gafas para niños',category:'Categoría',swimGear:'Equipo de natación',poolSupplies:'Artículos para piscinas',priceD:'Precio ($)',inStock:'En inventario',alertAt:'Avisar cuando queden',addToShop:'Agregar a la tienda',ordersHand:'Pedidos por entregar',paidCollected:'Pagado y entregado',stockH:'Inventario',sold:'vendidos',noProducts:'Aún no hay productos. Agregue el primero arriba.',removeOne:'Quitar uno',addOne:'Agregar uno',
+handled:'Atendida',new:'Nueva',from:'De',markHandled:'Marcar como atendida',noRequests:'Aún no hay solicitudes.',confirmedToast:'Pago confirmado. Sesiones agregadas.',progressSaved:'Progreso guardado.',productAdded:'Producto agregado a la tienda.',copied:'Lista copiada. Péguela en WhatsApp o en un correo.',copyFail:'No se puede copiar aquí',
+listHead:'Royal Aquatic · nadadores esperados',medicalL:'Médico',
+notices:'Avisos',noticesSub:'Publique noticias para los padres: cierres de la piscina, feriados o cambios de horario. Los padres lo ven arriba en la aplicación.',noticeTitle:'Título',noticeTitlePh:'p. ej. Piscina cerrada por mantenimiento',noticeMsg:'Mensaje',noticeMsgPh:'Lo que los padres deben saber',closedCheck:'La piscina estará cerrada un día',closedOn:'Cerrada el',postNotice:'Publicar aviso',noticePosted:'Aviso publicado.',cancelledN:n=>`Se cancelaron ${n} reserva(s) de ese día y las sesiones volvieron a las familias.`,removeN:'Quitar',noNotices:'No hay avisos publicados.',copyWa:'Copiar para WhatsApp',noticeCopied:'Aviso copiado. Péguelo en el grupo de WhatsApp de los padres.',poolClosed:'Piscina cerrada',poolClosedSub:'No hay clases este día. Elija otro día.',closedTag:'Cerrado',bell:'Avisos',posted:'Publicado',
+reqTypes:{lifeguard:'Servicio de salvavidas',pool:'Cotización de limpieza de piscina',org_School:'Cotización de clases para escuela',org_Company:'Cotización de clases para empresa'},msgType:'Mensaje',
+levels:{Beginner:'Principiante',Intermediate:'Intermedio',Advanced:'Avanzado'},
+dow:['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'],locale:'es'}};
+
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+const S={lang:ls.get('ra_lang')||((navigator.language||'').toLowerCase().startsWith('es')?'es':'en'),tab:'book',seg:'shop',staff:false,stab:'regs',pay:null,quote:null,bookLearner:null,bookDay:null,bookTime:null,listDay:null,extra:0,edit:null,signup:false,login:false,forgot:false,recovery:false,contact:false,err:'',counts:{},prefDays:[]};
+const T=()=>L10N[S.lang]||L10N.en;
+const t=(k,...a)=>{let v=T()[k];if(v===undefined)v=L10N.en[k];return typeof v==='function'?v(...a):v};
+const tt=(group,k)=>((T()[group]||{})[k])??((L10N.en[group]||{})[k])??k;
+
+/* ---------- packages and schedule ---------- */
+const PK=[
+{id:'T',name:'Royal Toddlers',sessions:8,price:12000,len:'30m',who:{en:'Ages 2–4',es:'De 2 a 4 años'},det:{en:'8 sessions · 30 minutes each',es:'8 sesiones · 30 minutos cada una'}},
+{id:'A',name:'Royal Group Session A',sessions:8,price:20000,len:'75m',who:{en:'Adults',es:'Adultos'},det:{en:'8 sessions · 1 hour 15 minutes each',es:'8 sesiones · 1 hora 15 minutos cada una'}},
+{id:'B',name:'Royal Group Session B',sessions:8,price:15000,len:'60m',monthly:true,who:{en:'Ages 5–17',es:'De 5 a 17 años'},det:{en:'3-month package · 8 one-hour sessions a month, twice a week',es:'Paquete de 3 meses · 8 sesiones de una hora al mes, dos veces por semana'}},
+{id:'C',name:'Royal Group Session C',sessions:4,price:9000,len:'60m',who:{en:'Ages 5–17',es:'De 5 a 17 años'},det:{en:'Once a week · 4 sessions · 1 hour each',es:'Una vez por semana · 4 sesiones · 1 hora cada una'}},
+{id:'D',name:'Royal Group Session D',sessions:4,price:11000,len:'60m',who:{en:'Adults',es:'Adultos'},det:{en:'Once a week · 4 sessions · 1 hour each',es:'Una vez por semana · 4 sesiones · 1 hora cada una'}},
+{id:'DP',name:'Royal Day Pass',sessions:1,price:4500,len:'75m',who:{en:'Single visit',es:'Visita única'},det:{en:'1 session · 1 hour 15 minutes',es:'1 sesión · 1 hora 15 minutos'}},
+{id:'P',name:'Royal Private Session',sessions:1,price:7500,len:'60m',extra:2500,who:{en:'One-on-one',es:'Individual'},det:{en:'1 private swim class · 1 hour · each additional student $2,500',es:'1 clase privada · 1 hora · cada estudiante adicional $2,500'}}];
+const LENS={'30m':{en:'30 minutes',es:'30 minutos'},'60m':{en:'1 hour',es:'1 hora'},'75m':{en:'1 hour 15 minutes',es:'1 hora 15 minutos'}};
+const pk=id=>PK.find(p=>p.id===id)||PK[0];
+const lx=o=>(o&&(o[S.lang]||o.en))||'';
+const plen=p=>lx(LENS[p.len]);
+const slotsFor=d=>{const w=d.getDay();if(w===0)return[];if(w===6)return['10:00 AM','11:00 AM','12:00 PM','1:00 PM','2:00 PM'];const s=['3:00 PM','4:00 PM','5:00 PM'];if(w===2||w===4)s.unshift('11:00 AM');return s};
+const TIMES=['Tue & Thu 11:00 AM','Weekdays 3:00 PM','Weekdays 4:00 PM','Weekdays 5:00 PM','Saturday 10:00 AM','Saturday 11:00 AM','Saturday 12:00 PM','Saturday 1:00 PM','Saturday 2:00 PM'];
+const DAYKEYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const fmtTime=s=>S.lang==='es'?String(s||'').replace(/\bAM\b/g,'a. m.').replace(/\bPM\b/g,'p. m.'):String(s||'');
+const timeLabel=s=>S.lang!=='es'?s:fmtTime(String(s).replace('Tue & Thu','Mar y Jue').replace('Weekdays','Lun a Vie').replace('Saturday','Sábado'));
+const dayLabel=k=>T().dow[DAYKEYS.indexOf(k)]||k;
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const parse=s=>{const[a,b,c]=String(s).slice(0,10).split('-').map(Number);return new Date(a,b-1,c)};
+const nice=s=>{if(!s)return'';const d=parse(s);return T().dow[d.getDay()]+' '+d.getDate()+' '+d.toLocaleString(T().locale,{month:'short'}).replace('.','')};
+const niceTs=x=>x?nice(ymd(new Date(x))):'';
+const money=n=>'$'+Number(n||0).toLocaleString('en-US');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ageOf=dob=>{if(!dob)return'';const b=parse(dob),n=new Date();let a=n.getFullYear()-b.getFullYear();if(n<new Date(n.getFullYear(),b.getMonth(),b.getDate()))a--;return isNaN(a)?'':a};
+const tms=x=>x?new Date(x).getTime():0;
+const lvl=v=>tt('levels',v);
+S.listDay=ymd(new Date());
+
+/* ---------- data ---------- */
+const D={profiles:[],learners:[],payments:[],bookings:[],products:[],orders:[],requests:[],announcements:[]};
+let sb=null,uid=null,profile=null;
+const cfg=window.RA_CONFIG||{};
+const connected=!!(window.supabase&&cfg.url&&cfg.key&&!/^PASTE/.test(cfg.url)&&!/^PASTE/.test(cfg.key));
+if(connected){try{sb=window.supabase.createClient(cfg.url,cfg.key)}catch(e){sb=null}}
+const isStaff=()=>!!(profile&&profile.role==='staff');
+
+const app=document.getElementById('app');
+const toast=m=>{const el=document.createElement('div');el.className='msg';el.setAttribute('role','status');el.textContent=m;document.body.appendChild(el);setTimeout(()=>el.remove(),2800)};
+
+async function loadAll(){
+  if(!sb||!uid){render();return}
+  const q=async tb=>{const r=await sb.from(tb).select('*').order('created_at',{ascending:true});return r.error?[]:(r.data||[])};
+  const pr=await sb.from('profiles').select('*').eq('id',uid).maybeSingle();
+  profile=pr.data||null;
+  const staff=isStaff();
+  const [profiles,learners,payments,bookings,products,orders,requests,announcements]=await Promise.all([staff?q('profiles'):Promise.resolve(profile?[profile]:[]),q('learners'),q('payments'),q('bookings'),q('products'),q('orders'),staff?q('requests'):Promise.resolve([]),q('announcements')]);
+  Object.assign(D,{profiles,learners,payments,bookings,products,orders,requests,announcements});
+  await loadCounts();
+  render();
+}
+async function loadCounts(){
+  if(!sb||!S.bookDay)return;
+  const r=await sb.rpc('slot_counts',{d:S.bookDay});
+  const m={};if(!r.error)for(const x of r.data||[])m[x.slot]=Number(x.n)||0;
+  S.counts[S.bookDay]=m;
+}
+async function ins(tb,row){if(!sb){toast(t('notConnected'));return false}const r=await sb.from(tb).insert(row);if(r.error){toast(t('genericErr'));return false}return true}
+async function upd(tb,id,row){if(!sb){toast(t('notConnected'));return false}const r=await sb.from(tb).update(row).eq('id',id);if(r.error){toast(t('genericErr'));return false}return true}
+
+const me=()=>profile;
+const myLearners=()=>D.learners.filter(l=>l.family_id===uid).sort((a,b)=>tms(a.created_at)-tms(b.created_at));
+const paidFor=lid=>D.payments.filter(p=>p.learner_id===lid&&p.status==='confirmed').reduce((s,p)=>s+(p.sessions||0),0);
+const usedBy=lid=>D.bookings.filter(b=>b.learner_id===lid&&b.status!=='cancelled'&&b.status!=='skipped').length;
+const leftFor=lid=>paidFor(lid)-usedBy(lid);
+const prefSlot=(L,d)=>{const sl=slotsFor(d);const m=/(\d+:\d+ (AM|PM))/.exec(L.pref_time||'');return m&&sl.includes(m[1])?m[1]:sl[0]};
+function upcoming(){const out=[];const n=new Date();for(const L of myLearners()){const pd=L.pref_days||[];if(!pd.length)continue;for(let i=0;i<7;i++){const d=new Date(n.getFullYear(),n.getMonth(),n.getDate()+i);if(!d.getDay()||!pd.includes(DAYKEYS[d.getDay()]))continue;const k=ymd(d);if(closedDays().has(k))continue;if(D.bookings.some(b=>b.learner_id===L.id&&b.date===k&&b.status!=='cancelled'))continue;out.push({L,k,time:prefSlot(L,d)});break}}return out}
+const pendingFor=lid=>D.payments.filter(p=>p.learner_id===lid&&p.status==='pending');
+const lname=lid=>(D.learners.find(l=>l.id===lid)||{}).name||'—';
+const prof=id=>D.profiles.find(f=>f.id===id)||{};
+const methodLabel=m=>m==='MMG'?t('mmg'):m==='Bank transfer'?t('bank'):m==='Cash'?t('cash'):m;
+const reqLabel=ty=>{if(String(ty).startsWith('msg:'))return t('msgType')+': '+tt('topics',ty.slice(4));return tt('reqTypes',ty)};
+const liveNotices=()=>{const td=ymd(new Date()),cut=Date.now()-30*864e5;return D.announcements.filter(a=>a.active!==false&&(tms(a.created_at)>=cut||(a.closed_date&&a.closed_date>=td))).sort((a,b)=>tms(b.created_at)-tms(a.created_at))};
+const closedDays=()=>new Set(D.announcements.filter(a=>a.active!==false&&a.closed_date).map(a=>String(a.closed_date).slice(0,10)));
+const bellSvg='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>';
+const noticeText=a=>`Royal Aquatic · ${a.title}${a.closed_date?' · '+t('closedOn')+' '+nice(a.closed_date):''}\n${a.body||''}`.trim();
+function noticesBlock(){const ns=liveNotices();if(!ns.length)return'';return `<div id="notices">${ns.map(a=>`<div class="card notice-card"><div class="row" style="justify-content:flex-start;gap:8px">${bellSvg}<b>${esc(a.title)}</b></div>${a.closed_date?`<div class="pill warn" style="display:inline-block;margin:6px 0">${t('poolClosed')} · ${esc(nice(a.closed_date))}</div>`:''}${a.body?`<p style="margin:6px 0 0;white-space:pre-line">${esc(a.body)}</p>`:''}<div class="sub" style="font-size:12px;margin-top:6px">${t('posted')} ${esc(niceTs(a.created_at))}</div></div>`).join('')}</div>`}
+const unseen=()=>{const wk=Date.now()-7*864e5;return D.learners.filter(l=>!l.seen&&tms(l.created_at)>=wk).length};
+const qno=L=>'RA-'+String(L.id||'').replace(/-/g,'').slice(0,6).toUpperCase();
+const waPhone=ph=>{let d=String(ph||'').replace(/\D/g,'');if(!d)return'';if(!d.startsWith('592'))d='592'+d;return d};
+
+/* ---------- quotation ---------- */
+function quoteData(L,extra){
+  const p=pk(L.pkg),x=p.extra?(extra||0):0;
+  const total=p.monthly?45000:p.price+(p.extra?p.extra*x:0);
+  return {p,x,total};
+}
+function quoteText(L,F,extra){
+  const {p,x,total}=quoteData(L,extra);
+  const lines=[`Royal Aquatic Inc. · ${t('quoteTitle')} ${qno(L)}`,`${t('date')}: ${niceTs(L.created_at)||nice(ymd(new Date()))}`,`${t('parent')}: ${F.name||''}`,`${t('learner')}: ${L.name}`,`${t('package')}: ${p.name}`,
+   `${t('sessions')}: ${p.monthly?'8 × 3':p.sessions} · ${plen(p)} ${t('each')}`];
+  if(p.monthly)lines.push(`${t('priceL')}: ${t('monthX3')} ${t('orFull')}`);
+  else if(p.extra){lines.push(`${t('baseClass')}: ${money(p.price)}`);if(x)lines.push(`${t('extraLine',x)}: ${money(p.extra*x)}`)}
+  else lines.push(`${t('priceL')}: ${money(p.price)}`);
+  lines.push(`${t('total')}: ${money(total)}`,`${t('payOptions')}: ${t('payOptText')}`,t('contactLine'));
+  return lines.join('\n');
+}
+function vQuote(){
+  const Q=S.quote,L=D.learners.find(l=>l.id===Q.learnerId);
+  if(!L)return `<p class="sub">…</p>`;
+  const F=prof(L.family_id).name?prof(L.family_id):(me()||{});
+  const {p,x,total}=quoteData(L,Q.extra);
+  const rows=[[t('parent'),esc(F.name||'')],[t('learner'),esc(L.name)],[t('package'),esc(p.name)],[t('sessions'),p.monthly?'8 × 3':String(p.sessions)],[t('sessionLen'),esc(plen(p))]];
+  if(p.monthly)rows.push([t('priceL'),`${t('monthX3')}<br><span class="qsub">${t('orFull')}</span>`]);
+  else if(p.extra){rows.push([t('baseClass'),money(p.price)]);rows.push([t('extraStudents'),`<span class="noprint row" style="justify-content:flex-end"><button class="small ghost" data-a="qx" data-v="-1" aria-label="${esc(t('fewer'))}">−</button><b>${x}</b><button class="small ghost" data-a="qx" data-v="1" aria-label="${esc(t('more'))}">+</button></span>${x?money(p.extra*x):''}`])}
+  else rows.push([t('priceL'),money(p.price)]);
+  const wa='https://wa.me/?text='+encodeURIComponent(quoteText(L,F,x));
+  return `<button class="link noprint" data-a="closeQuote">‹ ${t('back')}</button>
+  <div class="quote"><div class="row" style="align-items:flex-start"><img src="logo.png" alt="Royal Aquatic Inc."><div style="text-align:right"><b style="font-size:20px">${t('quoteTitle')}</b><div class="qsub">${t('quoteNo')} ${esc(qno(L))}</div><div class="qsub">${esc(niceTs(L.created_at)||nice(ymd(new Date())))}</div></div></div>
+  <table><tbody>${rows.map(([a,b])=>`<tr><td>${esc(a)}</td><td>${b}</td></tr>`).join('')}<tr class="tot"><td>${t('total')}</td><td>${money(total)}</td></tr></tbody></table>
+  <p style="font-size:14px;margin:6px 0"><b>${t('payOptions')}:</b> ${t('payOptText')}</p><p class="qsub">${t('quoteNote')}</p><p class="qsub" style="margin:0">${t('contactLine')}</p></div>
+  <div class="stack noprint">${L.family_id===uid?`<button data-a="quotePay">${t('continuePay')}</button>`:''}<button class="ghost" data-a="print">${t('printPdf')}</button><a class="btn ghost" href="${esc(wa)}" target="_blank" rel="noopener">${t('shareWa')}</a></div>`;
+}
+
+const icons={
+book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+packages:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16v12H4zM8 8V5h8v3"/></svg>',
+register:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M10 12h5M10 16h5"/></svg>',
+shop:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>',
+account:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>'};
+
+const langSwitch=()=>`<div class="lang" role="group" aria-label="${esc(t('language'))}"><button class="${S.lang==='en'?'on':''}" data-a="lang" data-l="en" aria-pressed="${S.lang==='en'}">English</button><button class="${S.lang==='es'?'on':''}" data-a="lang" data-l="es" aria-pressed="${S.lang==='es'}">Español</button></div>`;
+const hdr=(right='')=>`<header><img src="logo.png" alt="Royal Aquatic Inc."><span class="row">${right}</span></header>`;
+const errP=()=>S.err?`<p class="err" role="alert">${esc(S.err)}</p>`:'';
+
+/* ---------- views ---------- */
+function welcome(){
+  if(S.recovery)return hdr()+`<main><h1>${t('newPwTitle')}</h1><form id="f-newpw" style="margin-top:14px"><label>${t('newPw')}<input id="np-pw" type="password" minlength="6" required autocomplete="new-password"></label>${errP()}<button type="submit">${t('savePw')}</button></form></main>`;
+  if(S.signup)return hdr(langSwitch())+`<main><h1>${t('createAccount')}</h1><p class="sub">${t('createSub')}</p><form id="f-signup" style="margin-top:14px">
+  <label>${t('fullName')}<input id="su-name" required autocomplete="name"></label>
+  <label>${t('phone')}<input id="su-phone" type="tel" placeholder="+592" required autocomplete="tel"></label>
+  <label>${t('email')}<input id="su-email" type="email" required autocomplete="email"></label>
+  <label>${t('password')}<input id="su-pw" type="password" minlength="6" required autocomplete="new-password" placeholder="${esc(t('pwHint'))}"></label>
+  ${errP()}<button type="submit">${t('signup')}</button><button type="button" class="link" data-a="back" style="width:100%;margin-top:8px">${t('back')}</button></form></main>`;
+  if(S.forgot)return hdr(langSwitch())+`<main><h1>${t('resetTitle')}</h1><p class="sub">${t('resetSub')}</p><form id="f-forgot" style="margin-top:14px"><label>${t('email')}<input id="fg-email" type="email" required autocomplete="email"></label>${errP()}<button type="submit">${t('sendLink')}</button><button type="button" class="link" data-a="back" style="width:100%;margin-top:8px">${t('back')}</button></form></main>`;
+  if(S.login)return hdr(langSwitch())+`<main><h1>${t('login')}</h1><form id="f-login" style="margin-top:14px">
+  <label>${t('email')}<input id="li-email" type="email" required autocomplete="email"></label>
+  <label>${t('password')}<input id="li-pw" type="password" required autocomplete="current-password"></label>
+  ${errP()}<button type="submit">${t('login')}</button><button type="button" class="link" data-a="forgot" style="width:100%;margin-top:8px">${t('forgot')}</button><button type="button" class="link" data-a="back" style="width:100%">${t('back')}</button></form></main>`;
+  return `<div class="welcome"><img src="logo.png" alt="Royal Aquatic Inc."><p class="sub" style="font-size:17px" id="tagline">${t('tagline')}</p>${langSwitch()}
+  ${connected?'':`<p class="notice" id="not-connected">${t('notConnected')}</p>`}
+  <div class="acts"><button data-a="signup" ${connected?'':'disabled'}>${t('signup')}</button><button class="ghost" data-a="login" ${connected?'':'disabled'}>${t('login')}</button><button class="link" data-a="contact" style="width:100%">${t('contact')}</button></div></div>`;
+}
+
+function vBook(){
+  const ls_=myLearners();
+  if(!ls_.length)return `${noticesBlock()}<h1>${t('bookTitle')}</h1><div class="card empty"><p>${t('registerFirst')}</p><button data-tab="register" style="margin-top:10px">${t('registerLearner')}</button></div>`;
+  if(!ls_.find(l=>l.id===S.bookLearner))S.bookLearner=ls_[0].id;
+  const L=ls_.find(l=>l.id===S.bookLearner),paid=paidFor(L.id),left=paid-usedBy(L.id),p=pk(L.pkg);
+  const days=[];for(let i=0,d=new Date();days.length<12&&i<20;i++){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i);if(x.getDay())days.push(x)}
+  if(!S.bookDay||!days.find(x=>ymd(x)===S.bookDay)){S.bookDay=ymd(days[0]);loadCounts().then(render)}
+  const slots=slotsFor(parse(S.bookDay)),cm=S.counts[S.bookDay]||{};
+  const mine=D.bookings.filter(b=>b.learner_id===L.id&&b.status==='booked'&&b.date>=ymd(new Date())).sort((a,b)=>a.date<b.date?-1:1);
+  const up=upcoming(),cd=closedDays(),isClosed=cd.has(S.bookDay);
+  return `${noticesBlock()}<h1>${t('bookTitle')}</h1>
+  ${up.length?`<h2>${t('comingUp')}</h2>${up.map(u=>`<div class="card" style="border:2px solid var(--blue)"><b>${esc(t('isComing',u.L.name,u.k===ymd(new Date())?t('today'):nice(u.k),fmtTime(u.time)))}</b><p class="sub" style="margin:4px 0 10px">${esc(t('yesUses',Math.max(leftFor(u.L.id),0)))}</p><div class="grid2"><button class="small" data-a="rsvp" data-id="${esc(u.L.id)}" data-d="${u.k}" data-t="${esc(u.time)}" data-v="yes">${t('yesComing')}</button><button class="small ghost" data-a="rsvp" data-id="${esc(u.L.id)}" data-d="${u.k}" data-t="${esc(u.time)}" data-v="no">${t('notThisTime')}</button></div></div>`).join('')}`:''}
+  <h2>${t('whoSwims')}</h2><div class="chips">${ls_.map(l=>`<button class="chip ${l.id===L.id?'on':''}" data-a="pickL" data-id="${esc(l.id)}">${esc(l.name)}</button>`).join('')}</div>
+  <div class="card hero row"><div><div class="sub">${esc(t('sessionsRemaining',L.name))}</div><div style="font-size:30px;font-weight:700" id="left-count">${Math.max(left,0)} <span class="sub" style="font-size:16px">${t('of')} ${paid}</span></div></div><div class="sub" style="text-align:right">${esc(p.name)}<br>${esc(plen(p))} ${t('each')}</div></div>
+  ${pendingFor(L.id).length?`<p class="note">${t('paymentWaiting')}</p>`:''}
+  ${left<=0?`<div class="card"><p>${esc(t('noLeft',L.name))}</p><button data-a="renew" data-id="${esc(L.id)}">${t('buySessions')}</button></div>`:`
+  <h2>${t('chooseDay')}</h2><div class="days">${days.map(x=>`<button class="day ${ymd(x)===S.bookDay?'on':''} ${cd.has(ymd(x))?'closed':''}" data-a="pickD" data-d="${ymd(x)}" ${cd.has(ymd(x))?`aria-label="${esc(T().dow[x.getDay()]+' '+x.getDate()+' · '+t('closedTag'))}"`:''}>${T().dow[x.getDay()]}<b>${x.getDate()}</b></button>`).join('')}</div>
+  ${isClosed?`<div class="card" id="pool-closed" style="border:2px solid var(--red)"><b>${t('poolClosed')} · ${esc(nice(S.bookDay))}</b><p class="sub" style="margin:4px 0 0">${t('poolClosedSub')}</p></div>`:`<h2>${t('availTimes')}</h2>${slots.map(s=>`<button class="slot ${S.bookTime===s?'on':''}" data-a="pickT" data-t="${s}"><span>${fmtTime(s)}</span><span class="sub" style="font-weight:500">${cm[s]||0} ${t('booked')}</span></button>`).join('')}
+  <button data-a="book" ${S.bookTime?'':'disabled'}>${S.bookTime?esc(t('bookBtn',L.name,nice(S.bookDay),fmtTime(S.bookTime))):t('pickTime')}</button>`}`}
+  ${mine.length?`<h2>${esc(t('upcomingFor',L.name))}</h2><div class="card list">${mine.map(b=>`<div class="row"><span>${nice(b.date)} · ${esc(fmtTime(b.time))}</span><button class="small danger" data-a="cancelB" data-id="${esc(b.id)}">${t('cancel')}</button></div>`).join('')}</div>`:''}`;
+}
+
+function vPackages(){
+  return `<h1>${t('pkgTitle')}</h1><p class="sub">${t('pkgSub')}</p>
+  ${PK.map(p=>`<div class="card"><div class="row"><b>${esc(p.name)}</b><span class="pill">${esc(lx(p.who))}</span></div><p class="sub" style="margin:6px 0">${esc(lx(p.det))}</p><span class="price">${p.monthly?t('bMonthly'):money(p.price)}</span></div>`).join('')}
+  <button data-tab="register">${t('registerLearner')}</button>`;
+}
+
+function vRegister(){
+  const chip=(d,on)=>`<button type="button" class="chip ${on?'on':''}" data-a="dayT" data-d="${d}" aria-pressed="${on}" style="min-width:52px;padding:0 10px">${dayLabel(d)}</button>`;
+  return `<h1>${t('regTitle')}</h1><p class="sub">${t('regSub')}</p>
+  <form id="f-reg" style="margin-top:14px">
+  <label>${t('learnerName')}<input id="r-name" required></label>
+  <div class="grid2"><label>${t('dob')}<input id="r-dob" type="date" required></label><label>${t('gender')}<select id="r-gender"><option value="">${t('select')}</option><option value="Female">${t('female')}</option><option value="Male">${t('male')}</option></select></label></div>
+  <div class="grid2"><label>${t('level')}<select id="r-level">${['Beginner','Intermediate','Advanced'].map(x=>`<option value="${x}">${lvl(x)}</option>`).join('')}</select></label>
+  <label><span class="row">${t('package')} <button type="button" class="link" data-tab="packages" style="min-height:0;font-size:13px">${t('viewAll')}</button></span><select id="r-pkg" required><option value="">${t('choosePkg')}</option>${PK.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select></label></div>
+  <div style="font-size:14px;font-weight:600;margin-bottom:6px">${t('prefDays')}</div><div class="chips">${['Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>chip(d,S.prefDays.includes(d))).join('')}</div>
+  <label>${t('prefTime')}<select id="r-time"><option value="">${t('chooseTime')}</option>${TIMES.map(x=>`<option value="${x}">${esc(timeLabel(x))}</option>`).join('')}</select></label>
+  <label>${t('medical')}<textarea id="r-med" placeholder="${esc(t('medicalPh'))}"></textarea></label>
+  <div class="grid2"><label>${t('emergency')}<input id="r-ec" placeholder="${esc(t('namePh'))}" required></label><label>${t('phoneShort')}<input id="r-ep" type="tel" placeholder="+592" required></label></div>
+  <label class="check"><input type="checkbox" id="r-terms" required><span>${t('terms')} <span class="sub">${t('termsLater')}</span></span></label>
+  <label class="check"><input type="checkbox" id="r-photo"><span>${t('photo')}</span></label>
+  ${errP()}<button type="submit">${t('regBtn')}</button></form>`;
+}
+
+function vPay(){
+  const P=S.pay,L=D.learners.find(l=>l.id===P.learnerId),p=pk(P.pkg);
+  if(!L)return `<p class="sub">…</p>`;
+  if(p.monthly&&!P.plan)P.plan='month';
+  P.extraStudents=P.extraStudents||0;
+  const amt=p.monthly?(P.plan==='full'?45000:15000):p.price+(p.extra?p.extra*P.extraStudents:0);
+  const ses=p.monthly&&P.plan==='full'?24:p.sessions;
+  P.method=P.method||'MMG';P.amount=amt;P.sessions=ses;
+  const m=(id,title,body)=>`<div class="card" style="${P.method===id?'border:2px solid var(--blue)':''}"><label class="check" style="margin:0;font-size:17px;font-weight:700"><input type="radio" name="pm" value="${id}" ${P.method===id?'checked':''}>${title}</label>${P.method===id?body:''}</div>`;
+  return `<button class="link" data-a="cancelPay">‹ ${t('back')}</button><h1>${t('payTitle')}</h1>
+  <div class="card hero row"><div><div class="sub">${esc(L.name)} · ${esc(p.name)}</div><div class="sub">${ses} ${t('sessions')}</div></div><div style="font-size:24px;font-weight:700">${money(amt)}</div></div>
+  ${p.monthly?`<div class="seg"><button class="${P.plan==='month'?'on':''}" data-a="plan" data-p="month">${t('monthly')}</button><button class="${P.plan==='full'?'on':''}" data-a="plan" data-p="full">${t('full')}</button></div>`:''}
+  ${p.extra?`<div class="card row"><span>${t('extraStudents')} <span class="sub">${t('extraEach')}</span></span><span class="row"><button class="small ghost" data-a="xs" data-v="-1" aria-label="${esc(t('fewer'))}">−</button><b>${P.extraStudents}</b><button class="small ghost" data-a="xs" data-v="1" aria-label="${esc(t('more'))}">+</button></span></div>`:''}
+  <h2>${t('chooseHow')}</h2>
+  ${m('MMG',t('mmg'),`<div class="box">${t('sendTo',money(amt))}<br>${t('name')}: <b>Royal Aquatic Inc.</b></div><label>${t('mmgId')}<input id="p-ref" placeholder="${esc(t('mmgPh'))}"></label>`)}
+  ${m('Bank transfer',t('bank'),`<div class="box">${t('bankName')}: <b>${t('toAdd')}</b><br>${t('accName')}: <b>Royal Aquatic Inc.</b><br>${t('accNo')}: <b>${t('toAdd')}</b><br>${t('bankRef')}</div><label>${t('transferRef')}<input id="p-ref" placeholder="${esc(t('transferPh'))}"></label>`)}
+  ${m('Cash',t('cash'),`<p class="sub" style="margin-top:8px">${t('cashText')}</p>`)}
+  <p class="note">${t('payNote')}</p>
+  <button data-a="submitPay">${t('paidBtn')}</button>`;
+}
+
+function vShop(){
+  const seg=`<div class="seg"><button class="${S.seg==='shop'?'on':''}" data-a="seg" data-s="shop">${t('shop')}</button><button class="${S.seg==='svc'?'on':''}" data-a="seg" data-s="svc">${t('services')}</button></div>`;
+  const catL=c=>c==='Pool supplies'?t('poolSupplies'):c==='Swim gear'?t('swimGear'):c;
+  if(S.seg==='shop'){
+    const prods=D.products.filter(p=>p.active!==false);
+    return `<h1>${t('shopSvc')}</h1>${seg}${prods.length?`<div class="grid2">${prods.map(p=>`<div class="card" style="margin:0"><b>${esc(p.name)}</b><div class="sub">${esc(catL(p.category))}</div><div class="row" style="margin-top:8px"><span class="price">${money(p.price)}</span>${(p.stock||0)>0?`<button class="small" data-a="order" data-id="${esc(p.id)}">${t('order')}</button>`:`<span class="pill warn">${t('soldOut')}</span>`}</div></div>`).join('')}</div>`:`<div class="card empty"><p>${t('comingSoon')}</p></div>`}`;
+  }
+  return `<h1>${t('shopSvc')}</h1>${seg}
+  <form class="card" id="f-lg"><div class="row"><b>${t('lifeguard')}</b><span class="price">$15,000</span></div><p class="sub" style="margin:6px 0 12px">${t('lgSub')}</p>
+  <div class="grid2"><label>${t('date')}<input id="lg-date" type="date" required></label><label>${t('startTime')}<input id="lg-time" type="time" required></label></div>
+  <label>${t('location')}<input id="lg-loc" placeholder="${esc(t('locPh'))}" required></label>
+  <div class="row" style="margin-bottom:12px"><b style="font-size:14px">${t('extraHours')}</b><span class="row"><button type="button" class="small ghost" data-a="xh" data-v="-1" aria-label="${esc(t('fewer'))}">−</button><b>${S.extra}</b><button type="button" class="small ghost" data-a="xh" data-v="1" aria-label="${esc(t('more'))}">+</button></span></div>
+  <div class="box row"><span>${t('hoursTotal',3+S.extra)}</span><b>${money(15000+3000*S.extra)}</b></div><button type="submit">${t('bookLifeguard')}</button></form>
+  <form class="card" id="f-pc"><div class="row"><b>${t('poolCleaning')}</b><span class="price" style="font-size:14px">${t('byQuote')}</span></div><p class="sub" style="margin:6px 0 12px">${t('pcSub')}</p>
+  <label>${t('poolLoc')}<input id="pc-loc" required></label><label>${t('poolDet')}<textarea id="pc-det" placeholder="${esc(t('poolPh'))}" required></textarea></label><button type="submit" class="ghost">${t('requestQuote')}</button></form>
+  <form class="card" id="f-org"><div class="row"><b>${t('orgTitle')}</b><span class="price" style="font-size:14px">${t('byQuote')}</span></div><p class="sub" style="margin:6px 0 12px">${t('orgSub')}</p>
+  <label>${t('type')}<select id="o-type"><option value="School">${t('school')}</option><option value="Company">${t('company')}</option></select></label><label>${t('orgName')}<input id="o-name" required></label>
+  <div class="grid2"><label>${t('swimmers')}<input id="o-num" type="number" min="1" required></label><label>${t('contactPhone')}<input id="o-ph" type="tel" required></label></div><button type="submit" class="ghost">${t('requestQuote')}</button></form>`;
+}
+
+function vContact(){
+  return `<button class="link" data-a="closeContact">‹ ${t('back')}</button><h1>${t('contact')}</h1><p class="sub">${t('contactSub')}</p>
+  <div class="card list">
+   <div class="row"><span>${t('phoneShort')}</span><b>+592 644 0534</b></div>
+   <div class="row"><span>${t('whatsapp')}</span><b>+592 644 0534</b></div>
+   <div class="row"><span>${t('email')}</span><b style="overflow-wrap:anywhere">royalswimming@gmail.com</b></div>
+   <div class="row"><span>${t('hours')}</span><b style="text-align:right">${t('hoursText')}</b></div>
+  </div>
+  <div class="grid2" style="margin-bottom:12px"><a class="btn" href="https://wa.me/5926440534" target="_blank" rel="noopener">${t('chatWa')}</a><a class="btn ghost" href="tel:+5926440534">${t('callUs')}</a></div>
+  <h2>${t('sendMsg')}</h2>
+  <form class="card" id="f-msg">
+  ${uid?'':`<div class="grid2"><label>${t('yourName')}<input id="m-name" required></label><label>${t('phoneShort')}<input id="m-phone" type="tel" placeholder="+592" required></label></div>`}
+  <label>${t('about')}<select id="m-topic">${Object.keys(L10N.en.topics).map(k=>`<option value="${k}">${tt('topics',k)}</option>`).join('')}</select></label>
+  <label>${t('message')}<textarea id="m-text" required placeholder="${esc(t('msgPh'))}"></textarea></label>
+  <button type="submit" ${connected?'':'disabled'}>${t('sendMessage')}</button></form>`;
+}
+
+function vAccount(){
+  const f=me()||{},ls_=myLearners(),pays=D.payments.filter(p=>p.family_id===uid).sort((a,b)=>tms(b.created_at)-tms(a.created_at));
+  const myOrders=D.orders.filter(o=>o.family_id===uid);
+  return `${noticesBlock()}<h1>${t('myAccount')}</h1>
+  <div class="card hero"><b style="font-size:17px">${esc(f.name)}</b><div class="sub">${esc(f.email)} · ${esc(f.phone)}</div></div>
+  <div class="row" style="margin-bottom:4px"><span class="sub">${t('language')}</span>${langSwitch()}</div>
+  <div class="row"><h2>${t('myLearners')}</h2><button class="link" data-tab="register">${t('addLearner')}</button></div>
+  ${ls_.length?ls_.map(L=>{const p=pk(L.pkg),paid=paidFor(L.id),left=Math.max(paid-usedBy(L.id),0);return `<div class="card">
+   <div class="row"><span class="row" style="justify-content:flex-start"><b>${esc(L.name)}</b><span class="pill">${esc(lvl(L.level))}</span></span><span class="price" style="font-size:14px">${left} ${t('of')} ${paid} ${t('left')}</span></div>
+   <div class="bar"><i style="width:${paid?Math.round(left/paid*100):0}%"></i></div>
+   <div class="sub">${esc(p.name)}</div>
+   <div class="row sub" style="font-size:14px"><span>${t('paidFor')}: <b style="color:var(--ink)">${paid} ${t('sessions')}</b></span><span><b style="color:var(--ink)">${esc(plen(p))}</b> ${t('each')}</span></div>
+   <div class="sub" style="font-size:14px">${t('nextPayment')}: <b style="color:var(--ink)">${L.next_payment?nice(L.next_payment):(left<=1&&paid?t('whenRunOut'):'—')}</b></div>
+   <div class="box">${t('workingOn')}: <b>${esc(L.working_on||t('setByCoach'))}</b><br>${t('nextLevel')}: <b>${esc(L.next_level?lvl(L.next_level):t('setByCoach'))}</b><br>${t('evalDate')}: <b>${L.eval_date?nice(L.eval_date):t('setByCoach')}</b>${L.notes?`<br>${t('coachNotes')}: ${esc(L.notes)}`:''}</div>
+   <div class="grid2"><button class="ghost small" data-a="viewQuote" data-id="${esc(L.id)}" style="width:100%">${t('viewQuote')}</button><button class="ghost small" data-a="renew" data-id="${esc(L.id)}" style="width:100%">${t('buyMore')}</button></div></div>`}).join(''):`<div class="card empty">${t('noLearners')}</div>`}
+  <h2>${t('payHistory')}</h2><div class="card list">${pays.length?pays.map(p=>`<div class="row"><div><b style="font-size:14px">${esc(pk(p.pkg).name)}</b><div class="sub" style="font-size:13px">${esc(lname(p.learner_id))} · ${esc(methodLabel(p.method))} · ${esc(niceTs(p.created_at))}</div></div><div style="text-align:right"><b>${money(p.amount)}</b><br><span class="pill ${p.status==='confirmed'?'ok':p.status==='pending'?'warn':''}">${p.status==='confirmed'?t('paid'):p.status==='pending'?t('waiting'):t('declined')}</span></div></div>`).join(''):`<div class="sub">${t('noPayments')}</div>`}</div>
+  ${myOrders.length?`<h2>${t('shopOrders')}</h2><div class="card list">${myOrders.map(o=>`<div class="row"><span>${esc(o.name)}</span><span class="pill ${o.status==='done'?'ok':'warn'}">${o.status==='done'?t('collected'):t('payAtDesk')}</span></div>`).join('')}</div>`:''}
+  <button class="danger" data-a="logout" style="margin-top:8px">${t('logout')}</button>`;
+}
+
+/* ---------- management ---------- */
+const tm=s=>{const m=/(\d+):(\d+)\s*(AM|PM)/.exec(s||'');if(!m)return 0;let h=+m[1]%12;if(m[3]==='PM')h+=12;return h*60+ +m[2]};
+const dayList=()=>D.bookings.filter(b=>b.date===S.listDay&&b.status!=='cancelled'&&b.status!=='skipped').sort((a,b)=>tm(a.time)-tm(b.time));
+function vStaff(){
+  const tabs=['regs','today','pay','learn','notes','stock','req'];
+  const pend=D.payments.filter(p=>p.status==='pending').length,nu=unseen();
+  const lv=['Beginner','Intermediate','Advanced'];
+  let body='';
+  if(S.stab==='regs'){
+    const rs=[...D.learners].sort((a,b)=>tms(b.created_at)-tms(a.created_at));
+    body=`<p class="note">${t('regsNote')}</p>`+(rs.length?rs.map(L=>{const F=prof(L.family_id),p=pk(L.pkg),ph=waPhone(F.phone),wa=ph?`https://wa.me/${ph}?text=${encodeURIComponent(quoteText(L,F,0))}`:'';return `<div class="card" ${L.seen?'':'style="border:2px solid var(--blue)"'}><div class="row"><b>${esc(L.name)}</b><span class="pill ${L.seen?'':'warn'}">${L.seen?t('seen'):t('newPill')}</span></div>
+     <div class="sub" style="font-size:14px">${t('registered')} ${esc(niceTs(L.created_at))} · ${esc(p.name)} · ${esc(lvl(L.level))} · ${t('age')} ${esc(ageOf(L.dob))}</div>
+     <div class="sub" style="font-size:14px">${t('parent')}: ${esc(F.name)} · ${esc(F.phone)}</div>
+     <div class="sub" style="font-size:14px">${t('prefDays')}: ${esc((L.pref_days||[]).map(dayLabel).join(', ')||t('anyDay'))} · ${esc(L.pref_time?timeLabel(L.pref_time):'')}</div>
+     ${L.medical?`<div class="box">${t('medicalL')}: ${esc(L.medical)}</div>`:''}<div class="sub" style="font-size:13px">${L.photo_consent?t('photoOk'):t('photoNo')}</div>
+     <div class="grid2" style="margin-top:8px">${wa?`<a class="btn small" href="${esc(wa)}" target="_blank" rel="noopener" style="width:100%">${t('sendQuoteWa')}</a>`:`<button class="small" data-a="viewQuote" data-id="${esc(L.id)}" style="width:100%">${t('viewQuote')}</button>`}${L.seen?`<button class="small ghost" data-a="viewQuote" data-id="${esc(L.id)}" style="width:100%">${t('viewQuote')}</button>`:`<button class="small ghost" data-a="seen" data-id="${esc(L.id)}" style="width:100%">${t('markSeen')}</button>`}</div></div>`}).join(''):`<div class="card empty">${t('noRegs')}</div>`);
+  }
+  if(S.stab==='today'){
+    const list=dayList();
+    body=`<label>${t('date')}<input type="date" id="st-day" value="${S.listDay}"></label>
+    <p class="note">${t('autoList')}</p>
+    <div class="row"><h2>${list.length} ${t('expected')} · ${nice(S.listDay)}</h2>${list.length?`<button class="small" data-a="copyList">${t('copyList')}</button>`:''}</div>
+    ${list.length?list.map(b=>{const L=D.learners.find(l=>l.id===b.learner_id)||{},F=prof(b.family_id);return `<div class="card"><div class="row"><b>${esc(fmtTime(b.time))} · ${esc(L.name)}</b><span class="pill ${b.status==='attended'?'ok':b.status==='no-show'?'warn':''}">${b.status==='attended'?t('attended'):b.status==='no-show'?t('noShow'):t('bookedPill')}</span></div>
+     <div class="sub" style="font-size:14px">${esc(lvl(L.level||''))} · ${t('age')} ${esc(ageOf(L.dob))} · ${esc(pk(L.pkg).name)}</div>
+     <div class="sub" style="font-size:14px">${t('parent')}: ${esc(F.name)} · ${esc(F.phone)}</div>
+     ${L.medical?`<div class="box">${t('medicalL')}: ${esc(L.medical)}</div>`:''}
+     <div class="grid2" style="margin-top:8px"><button class="small" data-a="att" data-id="${esc(b.id)}" data-s="attended">${t('attended')}</button><button class="small ghost" data-a="att" data-id="${esc(b.id)}" data-s="no-show">${t('noShow')}</button></div></div>`}).join(''):`<div class="card empty">${t('noneBooked')}</div>`}`;
+  }
+  if(S.stab==='pay'){
+    const ps=D.payments.filter(p=>p.status==='pending');
+    body=ps.length?ps.map(p=>{const F=prof(p.family_id);return `<div class="card"><div class="row"><b>${esc(lname(p.learner_id))}</b><b>${money(p.amount)}</b></div><div class="sub" style="font-size:14px">${esc(pk(p.pkg).name)} · ${p.sessions} ${t('sessions')}</div><div class="sub" style="font-size:14px">${esc(methodLabel(p.method))}${p.ref?' · '+t('ref')+' '+esc(p.ref):''} · ${esc(F.name)} ${esc(F.phone)}</div><div class="grid2" style="margin-top:8px"><button class="small" data-a="confirm" data-id="${esc(p.id)}">${t('confirmPaid')}</button><button class="small danger" data-a="decline" data-id="${esc(p.id)}">${t('decline')}</button></div></div>`}).join(''):`<div class="card empty">${t('noPending')}</div>`;
+  }
+  if(S.stab==='learn'){
+    body=D.learners.length?D.learners.map(L=>{const paid=paidFor(L.id),left=paid-usedBy(L.id);if(S.edit===L.id)return `<form class="card" id="f-prog" data-id="${esc(L.id)}"><b>${esc(L.name)}</b>
+     <label style="margin-top:10px">${t('level')}<select id="pg-level">${lv.map(x=>`<option value="${x}" ${L.level===x?'selected':''}>${lvl(x)}</option>`).join('')}</select></label>
+     <label>${t('workingOn')}<input id="pg-work" value="${esc(L.working_on||'')}" placeholder="${esc(t('skillPh'))}"></label>
+     <label>${t('nextLevel')}<select id="pg-next"><option value="">${t('select')}</option>${lv.map(x=>`<option value="${x}" ${L.next_level===x?'selected':''}>${lvl(x)}</option>`).join('')}</select></label>
+     <label>${t('performance')}<textarea id="pg-notes" placeholder="${esc(t('perfPh'))}">${esc(L.notes||'')}</textarea></label>
+     <label>${t('evalDate')}<input type="date" id="pg-eval" value="${esc(L.eval_date||'')}"></label>
+     <label>${t('nextPayment')}<input type="date" id="pg-pay" value="${esc(L.next_payment||'')}"></label>
+     <div class="grid2"><button type="submit" class="small">${t('save')}</button><button type="button" class="small ghost" data-a="editL" data-id="">${t('cancel')}</button></div></form>`;
+     return `<div class="card"><div class="row"><b>${esc(L.name)}</b><span class="pill">${esc(lvl(L.level))}</span></div><div class="sub" style="font-size:14px">${esc(pk(L.pkg).name)} · ${Math.max(left,0)} ${t('of')} ${paid} ${t('left')} · ${t('prefers')} ${esc((L.pref_days||[]).map(dayLabel).join(', ')||t('anyDay'))} ${esc(L.pref_time?timeLabel(L.pref_time):'')}</div><div class="sub" style="font-size:14px">${t('parent')}: ${esc(prof(L.family_id).name)} · ${esc(prof(L.family_id).phone)}</div><div class="sub" style="font-size:14px">${t('workingOn')}: ${esc(L.working_on||'—')}</div><button class="small ghost" data-a="editL" data-id="${esc(L.id)}" style="margin-top:8px">${t('updateProgress')}</button></div>`}).join(''):`<div class="card empty">${t('noLearnersYet')}</div>`;
+  }
+  if(S.stab==='notes'){
+    const all=[...D.announcements].filter(a=>a.active!==false).sort((a,b)=>tms(b.created_at)-tms(a.created_at));
+    body=`<p class="note">${t('noticesSub')}</p><form class="card" id="f-notice">
+    <label>${t('noticeTitle')}<input id="n-title" required placeholder="${esc(t('noticeTitlePh'))}"></label>
+    <label>${t('noticeMsg')}<textarea id="n-body" placeholder="${esc(t('noticeMsgPh'))}"></textarea></label>
+    <label class="check"><input type="checkbox" id="n-closed" data-a="nclosed"><span>${t('closedCheck')}</span></label>
+    ${S.nClosed?`<label>${t('closedOn')}<input type="date" id="n-date" required min="${ymd(new Date())}"></label>`:''}
+    <button type="submit">${t('postNotice')}</button></form>
+    ${S.noticeMsg?`<p class="note" id="notice-result" role="status">${esc(S.noticeMsg)}</p>`:''}
+    ${all.length?all.map(a=>`<div class="card"><div class="row"><b>${esc(a.title)}</b>${a.closed_date?`<span class="pill warn">${t('closedTag')} · ${esc(nice(a.closed_date))}</span>`:''}</div>${a.body?`<p class="sub" style="margin:6px 0;white-space:pre-line">${esc(a.body)}</p>`:''}<div class="sub" style="font-size:12px">${t('posted')} ${esc(niceTs(a.created_at))}</div><div class="grid2" style="margin-top:8px"><button class="small" data-a="copyNotice" data-id="${esc(a.id)}">${t('copyWa')}</button><button class="small danger" data-a="rmNotice" data-id="${esc(a.id)}">${t('removeN')}</button></div></div>`).join(''):`<div class="card empty">${t('noNotices')}</div>`}`;
+  }
+  if(S.stab==='stock'){
+    const orders=D.orders.filter(o=>o.status!=='done');
+    body=`<form class="card" id="f-prod"><b>${t('addProduct')}</b><label style="margin-top:10px">${t('productName')}<input id="pr-name" required placeholder="${esc(t('productPh'))}"></label>
+    <label>${t('category')}<select id="pr-cat"><option value="Swim gear">${t('swimGear')}</option><option value="Pool supplies">${t('poolSupplies')}</option></select></label>
+    <div class="grid2"><label>${t('priceD')}<input id="pr-price" type="number" min="0" required></label><label>${t('inStock')}<input id="pr-stock" type="number" min="0" required></label></div>
+    <label>${t('alertAt')}<input id="pr-alert" type="number" min="0" value="5"></label><button type="submit">${t('addToShop')}</button></form>
+    ${orders.length?`<h2>${t('ordersHand')}</h2>${orders.map(o=>`<div class="card row"><span><b>${esc(o.name)}</b><br><span class="sub" style="font-size:13px">${esc(prof(o.family_id).name)} · ${money(o.price)}</span></span><button class="small" data-a="orderDone" data-id="${esc(o.id)}">${t('paidCollected')}</button></div>`).join('')}`:''}
+    <h2>${t('stockH')}</h2>${D.products.length?`<div class="card list">${D.products.map(p=>{const low=(p.stock||0)<=(p.alert_at??5);return `<div><div class="row"><b>${esc(p.name)}</b><span class="pill ${low?'warn':''}">${p.stock||0} ${t('left')}</span></div><div class="row sub" style="font-size:13px"><span>${esc(p.category==='Pool supplies'?t('poolSupplies'):t('swimGear'))} · ${money(p.price)} · ${p.sold||0} ${t('sold')}</span><span class="row"><button class="small ghost" data-a="stk" data-id="${esc(p.id)}" data-v="-1" aria-label="${esc(t('removeOne'))}">−</button><button class="small ghost" data-a="stk" data-id="${esc(p.id)}" data-v="1" aria-label="${esc(t('addOne'))}">+</button></span></div></div>`}).join('')}</div>`:`<div class="card empty">${t('noProducts')}</div>`}`;
+  }
+  if(S.stab==='req'){
+    const rs=[...D.requests].sort((a,b)=>tms(b.created_at)-tms(a.created_at));
+    body=rs.length?rs.map(r=>`<div class="card"><div class="row"><b>${esc(reqLabel(r.type))}</b><span class="pill ${r.done?'ok':'warn'}">${r.done?t('handled'):t('new')}</span></div><div class="sub" style="font-size:14px">${esc(r.summary)}</div><div class="sub" style="font-size:14px">${t('from')} ${esc(r.from_text)} · ${esc(niceTs(r.created_at))}</div>${r.done?'':`<button class="small ghost" data-a="reqDone" data-id="${esc(r.id)}" style="margin-top:8px">${t('markHandled')}</button>`}</div>`).join(''):`<div class="card empty">${t('noRequests')}</div>`;
+  }
+  const badge=k=>k==='pay'&&pend?`<span class="badge">${pend}</span>`:k==='regs'&&nu?`<span class="badge">${nu}</span>`:'';
+  return `<div class="row"><h1>${t('management')}</h1><span class="row"><button class="link" data-a="refresh">${t('refresh')}</button><button class="link" data-a="exitStaff">${t('customerView')}</button></span></div>
+  <div class="chips">${tabs.map(k=>`<button class="chip ${S.stab===k?'on':''}" data-a="stab" data-s="${k}">${tt('st',k)}${badge(k)}</button>`).join('')}</div>${body}`;
+}
+
+/* ---------- render ---------- */
+function render(){
+  document.documentElement.lang=S.lang;
+  const y=window.scrollY,ae=document.activeElement&&document.activeElement.id;
+  const keep={};document.querySelectorAll('input,select,textarea').forEach(el=>{if(el.id&&el.type!=='radio'&&el.type!=='password')keep[el.id]=el.type==='checkbox'?el.checked:el.value});
+  const banner=`<div class="banner">${t('pilot')}</div>`;
+  if(S.recovery||(!uid&&!S.contact)){app.innerHTML=banner+welcome()}
+  else if(S.contact){app.innerHTML=banner+hdr(langSwitch())+`<main>${vContact()}</main>`}
+  else if(S.quote){app.innerHTML=banner+hdr()+`<main>${vQuote()}</main>`}
+  else if(S.staff&&isStaff()){app.innerHTML=banner+hdr(`<span class="pill">${t('management')}</span>`)+`<main>${vStaff()}</main>`}
+  else{
+    const tabs=['book','packages','register','shop','account'];
+    const nu=isStaff()?unseen()+D.payments.filter(p=>p.status==='pending').length:0;
+    const view=S.pay?vPay():S.tab==='book'?vBook():S.tab==='packages'?vPackages():S.tab==='register'?vRegister():S.tab==='shop'?vShop():vAccount();
+    const nn=liveNotices().length;
+    app.innerHTML=banner+hdr(`<button class="bellbtn" data-a="bell" id="bell" aria-label="${esc(t('bell')+(nn?' ('+nn+')':''))}">${bellSvg}${nn?`<span class="badge">${nn}</span>`:''}</button><button class="small ghost" data-a="contact">${t('contact')}</button><button class="link" data-a="lang" data-l="${S.lang==='en'?'es':'en'}" aria-label="${esc(t('language'))}">${S.lang==='en'?'ES':'EN'}</button>${isStaff()?`<button class="link" data-a="staff" id="mgmt-btn">${t('mgmtShort')}${nu?`<span class="badge">${nu}</span>`:''}</button>`:''}`)+`<main>${view}</main>
+    <nav aria-label="Main"><div>${tabs.map(k=>`<button class="${S.tab===k&&!S.pay?'on':''}" data-tab="${k}">${icons[k]}${esc(tt('tabs',k))}</button>`).join('')}</div></nav>`;
+  }
+  for(const k in keep){const el=document.getElementById(k);if(el){if(el.type==='checkbox')el.checked=keep[k];else el.value=keep[k]}}
+  if(ae){const el=document.getElementById(ae);if(el)el.focus({preventScroll:true})}
+  window.scrollTo(0,y);
+}
+const go=fn=>{S.err='';fn();render()};
+
+/* ---------- actions ---------- */
+app.addEventListener('click',async e=>{
+  const el=e.target.closest('[data-tab],[data-a]');if(!el)return;
+  if(el.dataset.tab){go(()=>{S.tab=el.dataset.tab;S.pay=null;S.quote=null});window.scrollTo(0,0);return}
+  const a=el.dataset.a,id=el.dataset.id;
+  if(a==='lang'){S.lang=el.dataset.l;ls.set('ra_lang',S.lang);return render()}
+  if(a==='signup')return go(()=>S.signup=true);
+  if(a==='login')return go(()=>S.login=true);
+  if(a==='forgot')return go(()=>{S.login=false;S.forgot=true});
+  if(a==='back')return go(()=>{S.signup=S.login=S.forgot=false});
+  if(a==='staff')return go(()=>{S.staff=true;S.quote=null});
+  if(a==='exitStaff')return go(()=>S.staff=false);
+  if(a==='refresh'){await loadAll();return}
+  if(a==='stab')return go(()=>{S.stab=el.dataset.s;S.edit=null;S.noticeMsg=''});
+  if(a==='nclosed'){S.nClosed=el.checked;return render()}
+  if(a==='bell'){go(()=>{S.tab='book';S.pay=null;S.quote=null});const n=document.getElementById('notices');if(n)n.scrollIntoView();else window.scrollTo(0,0);return}
+  if(a==='rmNotice'){if(await upd('announcements',id,{active:false}))await loadAll();return}
+  if(a==='copyNotice'){const n=D.announcements.find(x=>x.id===id);try{await navigator.clipboard.writeText(noticeText(n));toast(t('noticeCopied'))}catch(err){toast(t('copyFail'))}return}
+  if(a==='contact'){go(()=>S.contact=true);window.scrollTo(0,0);return}
+  if(a==='closeContact')return go(()=>S.contact=false);
+  if(a==='logout'){if(sb)await sb.auth.signOut();uid=null;profile=null;Object.keys(D).forEach(k=>D[k]=[]);return go(()=>{S.tab='book';S.staff=false;S.pay=null;S.quote=null})}
+  if(a==='viewQuote'){go(()=>S.quote={learnerId:id,extra:0});window.scrollTo(0,0);return}
+  if(a==='closeQuote')return go(()=>S.quote=null);
+  if(a==='qx')return go(()=>S.quote.extra=Math.max(0,(S.quote.extra||0)+ +el.dataset.v));
+  if(a==='quotePay'){const L=D.learners.find(l=>l.id===S.quote.learnerId);const x=S.quote.extra||0;go(()=>{S.pay={learnerId:L.id,pkg:L.pkg,extraStudents:x};S.quote=null});window.scrollTo(0,0);return}
+  if(a==='print'){try{window.print()}catch(err){}return}
+  if(a==='pickL')return go(()=>{S.bookLearner=id;S.bookTime=null});
+  if(a==='pickD'){S.bookDay=el.dataset.d;S.bookTime=null;await loadCounts();return render()}
+  if(a==='pickT')return go(()=>S.bookTime=el.dataset.t);
+  if(a==='dayT'){const d=el.dataset.d;S.prefDays=S.prefDays.includes(d)?S.prefDays.filter(x=>x!==d):[...S.prefDays,d];return render()}
+  if(a==='seg')return go(()=>S.seg=el.dataset.s);
+  if(a==='xh')return go(()=>S.extra=Math.max(0,S.extra+ +el.dataset.v));
+  if(a==='xs')return go(()=>S.pay.extraStudents=Math.max(0,(S.pay.extraStudents||0)+ +el.dataset.v));
+  if(a==='plan')return go(()=>S.pay.plan=el.dataset.p);
+  if(a==='cancelPay')return go(()=>{S.pay=null;S.tab='account'});
+  if(a==='renew'){const L=D.learners.find(l=>l.id===id);return go(()=>{S.pay={learnerId:id,pkg:L.pkg}})}
+  if(a==='book'){const L=D.learners.find(l=>l.id===S.bookLearner);if(leftFor(L.id)<=0)return toast(t('noSessions'));
+    if(D.bookings.some(b=>b.learner_id===L.id&&b.date===S.bookDay&&b.time===S.bookTime&&b.status!=='cancelled'))return toast(t('alreadyBooked'));
+    const d=S.bookDay,tmv=S.bookTime;
+    if(await ins('bookings',{family_id:uid,learner_id:L.id,date:d,time:tmv,status:'booked'})){toast(t('bookedToast',L.name,nice(d),fmtTime(tmv)));S.bookTime=null;await loadAll()}return}
+  if(a==='rsvp'){const L=D.learners.find(l=>l.id===id),yes=el.dataset.v==='yes';if(yes&&leftFor(id)<=0)return toast(t('noLeftBuy'));
+    if(await ins('bookings',{family_id:uid,learner_id:id,date:el.dataset.d,time:el.dataset.t,status:yes?'booked':'skipped'})){toast(yes?t('yesToast',L.name):t('noToast',L.name));await loadAll()}return}
+  if(a==='cancelB'){if(await upd('bookings',id,{status:'cancelled'})){toast(t('cancelled'));await loadAll()}return}
+  if(a==='submitPay'){const P=S.pay,ref=((document.getElementById('p-ref')||{}).value||'').trim();
+    if(P.method!=='Cash'&&!ref)return toast(t('needRef'));
+    const prior=D.payments.filter(p=>p.learner_id===P.learnerId&&p.pkg==='B'&&p.plan==='month'&&p.status!=='declined').length;
+    if(await ins('payments',{family_id:uid,learner_id:P.learnerId,pkg:P.pkg,plan:P.plan||'',amount:P.amount,sessions:P.sessions,method:P.method,ref,status:'pending',month:P.pkg==='B'&&P.plan==='month'?prior+1:0})){toast(t('paySent'));S.pay=null;S.tab='account';await loadAll()}return}
+  if(a==='order'){const p=D.products.find(x=>x.id===id);if(await ins('orders',{family_id:uid,product_id:id,name:p.name,price:p.price,status:'open'})){toast(t('reserved',p.name));await loadAll()}return}
+  /* management */
+  if(a==='seen'){if(await upd('learners',id,{seen:true}))await loadAll();return}
+  if(a==='att'){if(await upd('bookings',id,{status:el.dataset.s}))await loadAll();return}
+  if(a==='confirm'){const p=D.payments.find(x=>x.id===id);if(!(await upd('payments',id,{status:'confirmed',confirmed_at:new Date().toISOString()})))return;
+    const n=new Date();let next=null;if(p.pkg==='B'&&p.plan==='month'&&(p.month||1)<3)next=ymd(new Date(n.getFullYear(),n.getMonth()+1,n.getDate()));
+    await upd('learners',p.learner_id,{next_payment:next});toast(t('confirmedToast'));await loadAll();return}
+  if(a==='decline'){if(await upd('payments',id,{status:'declined'}))await loadAll();return}
+  if(a==='editL')return go(()=>S.edit=id||null);
+  if(a==='stk'){const p=D.products.find(x=>x.id===id);if(await upd('products',id,{stock:Math.max(0,(p.stock||0)+ +el.dataset.v)}))await loadAll();return}
+  if(a==='orderDone'){const o=D.orders.find(x=>x.id===id),p=D.products.find(x=>x.id===o.product_id);if(await upd('orders',id,{status:'done'})&&p)await upd('products',p.id,{stock:Math.max(0,(p.stock||0)-1),sold:(p.sold||0)+1});await loadAll();return}
+  if(a==='reqDone'){if(await upd('requests',id,{done:true}))await loadAll();return}
+  if(a==='copyList'){const txt=t('listHead')+' · '+nice(S.listDay)+'\n'+dayList().map(b=>{const L=D.learners.find(l=>l.id===b.learner_id)||{},F=prof(b.family_id);return `${fmtTime(b.time)} – ${L.name} (${lvl(L.level)}, ${pk(L.pkg).name}) – ${t('parent')} ${F.name||''} ${F.phone||''}${L.medical?' – '+t('medicalL')+': '+L.medical:''}`}).join('\n');
+    try{await navigator.clipboard.writeText(txt);toast(t('copied'))}catch(err){toast(t('copyFail'))}return}
+});
+app.addEventListener('change',e=>{if(e.target.id==='st-day')go(()=>S.listDay=e.target.value||ymd(new Date()));if(e.target.name==='pm')go(()=>S.pay.method=e.target.value)});
+app.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,v=k=>((document.getElementById(k)||{}).value||'').trim();
+  if(f.id==='f-signup'){if(!sb)return toast(t('notConnected'));
+    const r=await sb.auth.signUp({email:v('su-email').toLowerCase(),password:document.getElementById('su-pw').value,options:{data:{name:v('su-name'),phone:v('su-phone')}}});
+    if(r.error)return go(()=>S.err=/registered|exists/i.test(r.error.message)?t('emailTaken'):r.error.message);
+    if(!r.data.session){S.signup=false;S.login=true;S.err='';render();return toast(t('checkEmail'))}
+    S.signup=false;S.tab='register';uid=r.data.session.user.id;await loadAll();return}
+  if(f.id==='f-login'){if(!sb)return toast(t('notConnected'));
+    const r=await sb.auth.signInWithPassword({email:v('li-email').toLowerCase(),password:document.getElementById('li-pw').value});
+    if(r.error)return go(()=>S.err=t('badLogin'));
+    S.login=false;S.tab='book';uid=r.data.session.user.id;await loadAll();return}
+  if(f.id==='f-forgot'){if(!sb)return;await sb.auth.resetPasswordForEmail(v('fg-email'),{redirectTo:location.origin+location.pathname});toast(t('linkSent'));return go(()=>{S.forgot=false;S.login=true})}
+  if(f.id==='f-newpw'){const r=await sb.auth.updateUser({password:document.getElementById('np-pw').value});if(r.error)return go(()=>S.err=r.error.message);toast(t('pwSaved'));S.recovery=false;await loadAll();return}
+  if(f.id==='f-reg'){const dob=v('r-dob');if(ageOf(dob)!==''&&ageOf(dob)<2)return go(()=>S.err=t('tooYoung'));const pkgSel=v('r-pkg');if(!pkgSel)return go(()=>S.err=t('needPkg'));
+    if(!sb)return toast(t('notConnected'));
+    const r=await sb.from('learners').insert({family_id:uid,name:v('r-name'),dob:dob||null,gender:v('r-gender'),level:v('r-level'),pkg:pkgSel,pref_days:S.prefDays,pref_time:v('r-time'),medical:v('r-med'),emergency_name:v('r-ec'),emergency_phone:v('r-ep'),terms_agreed:true,photo_consent:document.getElementById('r-photo').checked}).select().single();
+    if(r.error)return toast(t('genericErr'));
+    S.prefDays=[];f.reset();S.quote={learnerId:r.data.id,extra:0};await loadAll();window.scrollTo(0,0);return}
+  const meP=me()||{},from=(meP.name||'')+' · '+(meP.phone||'');
+  if(f.id==='f-lg'){if(await ins('requests',{type:'lifeguard',summary:`${v('lg-date')} ${v('lg-time')} · ${3+S.extra} h · ${v('lg-loc')} · ${money(15000+3000*S.extra)}`,from_text:from,done:false})){f.reset();toast(t('lgSent'));S.extra=0;render()}return}
+  if(f.id==='f-pc'){if(await ins('requests',{type:'pool',summary:`${v('pc-loc')} · ${v('pc-det')}`,from_text:from,done:false})){f.reset();toast(t('quoteSent'))}return}
+  if(f.id==='f-org'){if(await ins('requests',{type:'org_'+v('o-type'),summary:`${v('o-name')} · ${v('o-num')} · ${v('o-ph')}`,from_text:from,done:false})){f.reset();toast(t('quoteSent'))}return}
+  if(f.id==='f-msg'){const who=uid?from:`${v('m-name')} · ${v('m-phone')}`;if(await ins('requests',{type:'msg:'+v('m-topic'),summary:v('m-text'),from_text:who,done:false})){f.reset();toast(t('msgSent'));go(()=>S.contact=false)}return}
+  if(f.id==='f-notice'){if(!sb)return toast(t('notConnected'));const cdv=S.nClosed?v('n-date'):'';
+    const r=await sb.from('announcements').insert({title:v('n-title'),body:v('n-body'),closed_date:cdv||null,active:true});if(r.error)return toast(t('genericErr'));
+    let msg=t('noticePosted');
+    if(cdv){const c=await sb.from('bookings').update({status:'cancelled'}).eq('date',cdv).eq('status','booked').select();if(!c.error)msg+=' '+t('cancelledN',(c.data||[]).length)}
+    f.reset();S.nClosed=false;S.noticeMsg=msg;toast(t('noticePosted'));await loadAll();return}
+  if(f.id==='f-prod'){if(await ins('products',{name:v('pr-name'),category:v('pr-cat'),price:+v('pr-price')||0,stock:+v('pr-stock')||0,alert_at:+v('pr-alert')||0,sold:0})){f.reset();toast(t('productAdded'));await loadAll()}return}
+  if(f.id==='f-prog'){if(await upd('learners',f.dataset.id,{level:v('pg-level'),working_on:v('pg-work'),next_level:v('pg-next'),notes:v('pg-notes'),eval_date:v('pg-eval')||null,next_payment:v('pg-pay')||null})){toast(t('progressSaved'));S.edit=null;await loadAll()}return}
+});
+
+/* ---------- boot ---------- */
+render();
+if(sb){
+  sb.auth.onAuthStateChange((ev,session)=>{
+    if(ev==='PASSWORD_RECOVERY'){S.recovery=true;uid=session&&session.user.id;render();return}
+    if(ev==='SIGNED_OUT'){uid=null;profile=null;render();return}
+  });
+  sb.auth.getSession().then(async r=>{const s=r.data&&r.data.session;if(s){uid=s.user.id;await loadAll()}else render()}).catch(()=>render());
+}
+}
+</script>
+</body>
+</html>
