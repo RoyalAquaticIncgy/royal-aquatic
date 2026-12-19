@@ -129,7 +129,7 @@ topics:{general:'General question',booking:'Booking',payment:'Payment',shop:'Sho
 myAccount:'My account',myLearners:'My learners',addLearner:'+ Add learner',left:'left',paidFor:'Paid for',nextPayment:'Next payment',whenRunOut:'When sessions run out',workingOn:'Working on',nextLevel:'Next level',evalDate:'Estimated evaluation',setByCoach:'Set by coach',coachNotes:"Coach's notes",buyMore:'Buy more sessions',viewQuote:'View quotation',noLearners:'No learners yet.',
 payHistory:'Payment history',noPayments:'No payments yet.',paid:'Paid',waiting:'Waiting',declined:'Declined',shopOrders:'Shop orders',collected:'Collected',payAtDesk:'Pay at desk',language:'Language',
 noSessions:'No sessions left',alreadyBooked:'Already booked for that time',bookedToast:(n,d,tm)=>`${n} is booked for ${d}, ${tm}`,yesToast:n=>`Thanks! ${n} is booked. 1 session used.`,noToast:n=>`Got it, ${n} is skipping this one. No session used.`,noLeftBuy:'No sessions left. Buy more sessions first.',cancelled:'Booking cancelled. The session is back on the balance.',
-quoteTitle:'Quotation',quoteNo:'Quote no.',learner:'Learner',parent:'Parent',sessionLen:'Session length',priceL:'Price',total:'Total (GYD)',monthX3:'$15,000 × 3 months',orFull:'or $45,000 paid in full',baseClass:'Private class',extraLine:n=>`${n} additional student(s) × $2,500`,
+regFee:'Registration fee (new student, one time)',inclReg:'Includes the $3,000 registration fee',regNote:'New students pay a one-time $3,000 registration fee.',quoteTitle:'Quotation',quoteNo:'Quote no.',learner:'Learner',parent:'Parent',sessionLen:'Session length',priceL:'Price',total:'Total (GYD)',monthX3:'$15,000 × 3 months',orFull:'or $45,000 paid in full',baseClass:'Private class',extraLine:n=>`${n} additional student(s) × $2,500`,
 payOptions:'Payment options',payOptText:'MMG, bank transfer, or cash at the front desk.',contactLine:'+592 644 0534 (phone and WhatsApp) · royalswimmingservices@gmail.com',continuePay:'Continue to payment',printPdf:'Print or save as PDF',shareWa:'Share on WhatsApp',quoteNote:'Sessions are added once payment is confirmed.',
 st:{regs:'New registrations',today:'Today',pay:'Payments',learn:'Learners',notes:'Notices',stock:'Stock',req:'Requests'},registered:'Registered',photoOk:'Photo consent: yes',photoNo:'Photo consent: no',markSeen:'Mark as seen',seen:'Seen',newPill:'New',sendQuoteWa:'Send quote on WhatsApp',noRegs:'No registrations yet.',regsNote:'New sign-ups appear here. The badge counts ones from the last 7 days not yet marked as seen.',
 autoList:'In the live app, this list goes to staff automatically at 2:00 PM each day.',expected:'expected',copyList:'Copy list',attended:'Attended',noShow:'No-show',bookedPill:'Booked',age:'age',
@@ -173,7 +173,7 @@ topics:{general:'Pregunta general',booking:'Reservas',payment:'Pagos',shop:'Pedi
 myAccount:'Mi cuenta',myLearners:'Mis alumnos',addLearner:'+ Agregar alumno',left:'restantes',paidFor:'Pagadas',nextPayment:'Próximo pago',whenRunOut:'Cuando se acaben las sesiones',workingOn:'Trabajando en',nextLevel:'Siguiente nivel',evalDate:'Evaluación estimada',setByCoach:'Lo define el instructor',coachNotes:'Notas del instructor',buyMore:'Comprar más sesiones',viewQuote:'Ver cotización',noLearners:'Aún no hay alumnos.',
 payHistory:'Historial de pagos',noPayments:'Aún no hay pagos.',paid:'Pagado',waiting:'En espera',declined:'Rechazado',shopOrders:'Pedidos de la tienda',collected:'Recogido',payAtDesk:'Pagar en recepción',language:'Idioma',
 noSessions:'No quedan sesiones',alreadyBooked:'Ya hay una reserva a esa hora',bookedToast:(n,d,tm)=>`${n} tiene reserva para ${d}, ${tm}`,yesToast:n=>`¡Gracias! ${n} tiene su reserva. Se usó 1 sesión.`,noToast:n=>`Entendido, ${n} no vendrá esta vez. No se usó ninguna sesión.`,noLeftBuy:'No quedan sesiones. Compre más primero.',cancelled:'Reserva cancelada. La sesión vuelve a su saldo.',
-quoteTitle:'Cotización',quoteNo:'Cotización n.º',learner:'Alumno',parent:'Padre/madre',sessionLen:'Duración de cada sesión',priceL:'Precio',total:'Total (GYD)',monthX3:'$15,000 × 3 meses',orFull:'o $45,000 en un solo pago',baseClass:'Clase privada',extraLine:n=>`${n} estudiante(s) adicional(es) × $2,500`,
+regFee:'Cuota de inscripción (alumno nuevo, una sola vez)',inclReg:'Incluye la cuota de inscripción de $3,000',regNote:'Los alumnos nuevos pagan una cuota de inscripción única de $3,000.',quoteTitle:'Cotización',quoteNo:'Cotización n.º',learner:'Alumno',parent:'Padre/madre',sessionLen:'Duración de cada sesión',priceL:'Precio',total:'Total (GYD)',monthX3:'$15,000 × 3 meses',orFull:'o $45,000 en un solo pago',baseClass:'Clase privada',extraLine:n=>`${n} estudiante(s) adicional(es) × $2,500`,
 payOptions:'Formas de pago',payOptText:'MMG, transferencia bancaria o efectivo en la recepción.',contactLine:'+592 644 0534 (teléfono y WhatsApp) · royalswimmingservices@gmail.com',continuePay:'Continuar al pago',printPdf:'Imprimir o guardar como PDF',shareWa:'Compartir por WhatsApp',quoteNote:'Las sesiones se agregan cuando se confirma el pago.',
 st:{regs:'Nuevas inscripciones',today:'Hoy',pay:'Pagos',learn:'Alumnos',notes:'Avisos',stock:'Inventario',req:'Solicitudes'},registered:'Inscrito el',photoOk:'Permiso de fotos: sí',photoNo:'Permiso de fotos: no',markSeen:'Marcar como visto',seen:'Visto',newPill:'Nuevo',sendQuoteWa:'Enviar cotización por WhatsApp',noRegs:'Aún no hay inscripciones.',regsNote:'Las nuevas inscripciones aparecen aquí. El número cuenta las de los últimos 7 días que aún no se han marcado como vistas.',
 autoList:'En la aplicación final, esta lista se enviará al personal automáticamente a las 2:00 p. m. cada día.',expected:'esperados',copyList:'Copiar lista',attended:'Asistió',noShow:'No asistió',bookedPill:'Reservado',age:'edad',
@@ -275,18 +275,21 @@ const qno=L=>'RA-'+String(L.id||'').replace(/-/g,'').slice(0,6).toUpperCase();
 const waPhone=ph=>{let d=String(ph||'').replace(/\D/g,'');if(!d)return'';if(!d.startsWith('592'))d='592'+d;return d};
 
 /* ---------- quotation ---------- */
+const REG=3000;
+const isNewL=lid=>!D.payments.some(x=>x.learner_id===lid&&x.status!=='declined');
 function quoteData(L,extra){
-  const p=pk(L.pkg),x=p.extra?(extra||0):0;
-  const total=p.monthly?45000:p.price+(p.extra?p.extra*x:0);
-  return {p,x,total};
+  const p=pk(L.pkg),x=p.extra?(extra||0):0,reg=isNewL(L.id)?REG:0;
+  const total=(p.monthly?45000:p.price+(p.extra?p.extra*x:0))+reg;
+  return {p,x,total,reg};
 }
 function quoteText(L,F,extra){
-  const {p,x,total}=quoteData(L,extra);
+  const {p,x,total,reg}=quoteData(L,extra);
   const lines=[`Royal Aquatic Inc. · ${t('quoteTitle')} ${qno(L)}`,`${t('date')}: ${niceTs(L.created_at)||nice(ymd(new Date()))}`,`${t('parent')}: ${F.name||''}`,`${t('learner')}: ${L.name}`,`${t('package')}: ${p.name}`,
    `${t('sessions')}: ${p.monthly?'8 × 3':p.sessions} · ${plen(p)} ${t('each')}`];
   if(p.monthly)lines.push(`${t('priceL')}: ${t('monthX3')} ${t('orFull')}`);
   else if(p.extra){lines.push(`${t('baseClass')}: ${money(p.price)}`);if(x)lines.push(`${t('extraLine',x)}: ${money(p.extra*x)}`)}
   else lines.push(`${t('priceL')}: ${money(p.price)}`);
+  if(reg)lines.push(`${t('regFee')}: ${money(reg)}`);
   lines.push(`${t('total')}: ${money(total)}`,`${t('payOptions')}: ${t('payOptText')}`,t('contactLine'));
   return lines.join('\n');
 }
@@ -294,7 +297,7 @@ function vQuote(){
   const Q=S.quote,L=D.learners.find(l=>l.id===Q.learnerId);
   if(!L)return `<p class="sub">…</p>`;
   const F=prof(L.family_id).name?prof(L.family_id):(me()||{});
-  const {p,x,total}=quoteData(L,Q.extra);
+  const {p,x,total,reg}=quoteData(L,Q.extra);
   const rows=[[t('parent'),esc(F.name||'')],[t('learner'),esc(L.name)],[t('package'),esc(p.name)],[t('sessions'),p.monthly?'8 × 3':String(p.sessions)],[t('sessionLen'),esc(plen(p))]];
   if(p.monthly)rows.push([t('priceL'),`${t('monthX3')}<br><span class="qsub">${t('orFull')}</span>`]);
   else if(p.extra){rows.push([t('baseClass'),money(p.price)]);rows.push([t('extraStudents'),`<span class="noprint row" style="justify-content:flex-end"><button class="small ghost" data-a="qx" data-v="-1" aria-label="${esc(t('fewer'))}">−</button><b>${x}</b><button class="small ghost" data-a="qx" data-v="1" aria-label="${esc(t('more'))}">+</button></span>${x?money(p.extra*x):''}`])}
@@ -302,7 +305,7 @@ function vQuote(){
   const wa='https://wa.me/?text='+encodeURIComponent(quoteText(L,F,x));
   return `<button class="link noprint" data-a="closeQuote">‹ ${t('back')}</button>
   <div class="quote"><div class="row" style="align-items:flex-start"><img src="logo.png" alt="Royal Aquatic Inc."><div style="text-align:right"><b style="font-size:20px">${t('quoteTitle')}</b><div class="qsub">${t('quoteNo')} ${esc(qno(L))}</div><div class="qsub">${esc(niceTs(L.created_at)||nice(ymd(new Date())))}</div></div></div>
-  <table><tbody>${rows.map(([a,b])=>`<tr><td>${esc(a)}</td><td>${b}</td></tr>`).join('')}<tr class="tot"><td>${t('total')}</td><td>${money(total)}</td></tr></tbody></table>
+  <table><tbody>${rows.map(([a,b])=>`<tr><td>${esc(a)}</td><td>${b}</td></tr>`).join('')}${reg?`<tr><td>${esc(t('regFee'))}</td><td>${money(reg)}</td></tr>`:''}<tr class="tot"><td>${t('total')}</td><td>${money(total)}</td></tr></tbody></table>
   <p style="font-size:14px;margin:6px 0"><b>${t('payOptions')}:</b> ${t('payOptText')}</p><p class="qsub">${t('quoteNote')}</p><p class="qsub" style="margin:0">${t('contactLine')}</p></div>
   <div class="stack noprint">${L.family_id===uid?`<button data-a="quotePay">${t('continuePay')}</button>`:''}<button class="ghost" data-a="print">${t('printPdf')}</button><a class="btn ghost" href="${esc(wa)}" target="_blank" rel="noopener">${t('shareWa')}</a></div>`;
 }
@@ -361,6 +364,7 @@ function vBook(){
 
 function vPackages(){
   return `<h1>${t('pkgTitle')}</h1><p class="sub">${t('pkgSub')}</p>
+  <div class="card" style="border:2px solid var(--blue)"><b>${esc(t('regNote'))}</b></div>
   ${PK.map(p=>`<div class="card"><div class="row"><b>${esc(p.name)}</b><span class="pill">${esc(lx(p.who))}</span></div><p class="sub" style="margin:6px 0">${esc(lx(p.det))}</p><span class="price">${p.monthly?t('bMonthly'):money(p.price)}</span></div>`).join('')}
   <button data-tab="register">${t('registerLearner')}</button>`;
 }
@@ -387,12 +391,13 @@ function vPay(){
   if(!L)return `<p class="sub">…</p>`;
   if(p.monthly&&!P.plan)P.plan='month';
   P.extraStudents=P.extraStudents||0;
-  const amt=p.monthly?(P.plan==='full'?45000:15000):p.price+(p.extra?p.extra*P.extraStudents:0);
+  const reg=isNewL(L.id)?REG:0;
+  const amt=(p.monthly?(P.plan==='full'?45000:15000):p.price+(p.extra?p.extra*P.extraStudents:0))+reg;
   const ses=p.monthly&&P.plan==='full'?24:p.sessions;
   P.method=P.method||'MMG';P.amount=amt;P.sessions=ses;
   const m=(id,title,body)=>`<div class="card" style="${P.method===id?'border:2px solid var(--blue)':''}"><label class="check" style="margin:0;font-size:17px;font-weight:700"><input type="radio" name="pm" value="${id}" ${P.method===id?'checked':''}>${title}</label>${P.method===id?body:''}</div>`;
   return `<button class="link" data-a="cancelPay">‹ ${t('back')}</button><h1>${t('payTitle')}</h1>
-  <div class="card hero row"><div><div class="sub">${esc(L.name)} · ${esc(p.name)}</div><div class="sub">${ses} ${t('sessions')}</div></div><div style="font-size:24px;font-weight:700">${money(amt)}</div></div>
+  <div class="card hero row"><div><div class="sub">${esc(L.name)} · ${esc(p.name)}</div><div class="sub">${ses} ${t('sessions')}</div>${reg?`<div class="sub">${esc(t('inclReg'))}</div>`:''}</div><div style="font-size:24px;font-weight:700">${money(amt)}</div></div>
   ${p.monthly?`<div class="seg"><button class="${P.plan==='month'?'on':''}" data-a="plan" data-p="month">${t('monthly')}</button><button class="${P.plan==='full'?'on':''}" data-a="plan" data-p="full">${t('full')}</button></div>`:''}
   ${p.extra?`<div class="card row"><span>${t('extraStudents')} <span class="sub">${t('extraEach')}</span></span><span class="row"><button class="small ghost" data-a="xs" data-v="-1" aria-label="${esc(t('fewer'))}">−</button><b>${P.extraStudents}</b><button class="small ghost" data-a="xs" data-v="1" aria-label="${esc(t('more'))}">+</button></span></div>`:''}
   <h2>${t('chooseHow')}</h2>
