@@ -98,7 +98,7 @@ nav svg{width:24px;height:24px}
 /* ---------- language ---------- */
 const L10N={
 en:{
-pilot:'Pilot version',mgmtShort:'Staff',tagline:'Experience Swimming like royalty.',signup:'Sign up',login:'Log in',logout:'Log out',contact:'Contact us',back:'Back',management:'Management',customerView:'Customer view',refresh:'Refresh',
+guest:'Browse as guest',guestNote:'You are browsing as a guest. Sign up to register a learner, book sessions or send a request.',guestNeed:'Please sign up or log in first.',pilot:'Pilot version',mgmtShort:'Staff',tagline:'Experience Swimming like royalty.',signup:'Sign up',login:'Log in',logout:'Log out',contact:'Contact us',back:'Back',management:'Management',customerView:'Customer view',refresh:'Refresh',
 notConnected:'This app is not connected to its database yet. Add the Supabase Project URL and anon key to config.js.',
 createAccount:'Create your account',createSub:'You can add your children or yourself as learners next.',fullName:'Full name',phone:'Phone number',phoneShort:'Phone',email:'Email',password:'Password',pwHint:'At least 6 characters',
 forgot:'Forgot password?',resetTitle:'Reset your password',resetSub:'We will email you a link to set a new password.',sendLink:'Send reset link',linkSent:'Check your email for the reset link.',
@@ -142,7 +142,7 @@ reqTypes:{lifeguard:'Lifeguard service',pool:'Pool cleaning quote',org_School:'S
 levels:{Beginner:'Beginner',Intermediate:'Intermediate',Advanced:'Advanced'},
 dow:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],locale:'en-GB'},
 es:{
-pilot:'Versión piloto',mgmtShort:'Admin',tagline:'Experimente la natación como la realeza.',signup:'Crear cuenta',login:'Iniciar sesión',logout:'Cerrar sesión',contact:'Contáctenos',back:'Volver',management:'Administración',customerView:'Vista de cliente',refresh:'Actualizar',
+guest:'Ver como invitado',guestNote:'Está navegando como invitado. Cree una cuenta para registrar un alumno, reservar sesiones o enviar una solicitud.',guestNeed:'Primero cree una cuenta o inicie sesión.',pilot:'Versión piloto',mgmtShort:'Admin',tagline:'Experimente la natación como la realeza.',signup:'Crear cuenta',login:'Iniciar sesión',logout:'Cerrar sesión',contact:'Contáctenos',back:'Volver',management:'Administración',customerView:'Vista de cliente',refresh:'Actualizar',
 notConnected:'Esta aplicación aún no está conectada a su base de datos. Agregue la URL del proyecto de Supabase y la clave anon en config.js.',
 createAccount:'Cree su cuenta',createSub:'Después podrá agregar a sus hijos o a usted mismo como alumnos.',fullName:'Nombre completo',phone:'Número de teléfono',phoneShort:'Teléfono',email:'Correo electrónico',password:'Contraseña',pwHint:'Al menos 6 caracteres',
 forgot:'¿Olvidó su contraseña?',resetTitle:'Restablecer contraseña',resetSub:'Le enviaremos un enlace por correo para crear una nueva contraseña.',sendLink:'Enviar enlace',linkSent:'Revise su correo para ver el enlace.',
@@ -234,6 +234,7 @@ const app=document.getElementById('app');
 const toast=m=>{const el=document.createElement('div');el.className='msg';el.setAttribute('role','status');el.textContent=m;document.body.appendChild(el);setTimeout(()=>el.remove(),m.includes('(')?9000:2800)};
 
 async function loadAll(){
+  if(sb&&!uid&&S.guest){const [pr,an]=await Promise.all([sb.from('products').select('*').order('created_at',{ascending:true}),sb.from('announcements').select('*').order('created_at',{ascending:true})]);D.products=pr.error?[]:(pr.data||[]);D.announcements=an.error?[]:(an.data||[]);render();return}
   if(!sb||!uid){render();return}
   const q=async tb=>{const r=await sb.from(tb).select('*').order('created_at',{ascending:true});return r.error?[]:(r.data||[])};
   const pr=await sb.from('profiles').select('*').eq('id',uid).maybeSingle();
@@ -337,7 +338,7 @@ function welcome(){
   ${errP()}<button type="submit">${t('login')}</button><button type="button" class="link" data-a="forgot" style="width:100%;margin-top:8px">${t('forgot')}</button><button type="button" class="link" data-a="back" style="width:100%">${t('back')}</button></form></main>`;
   return `<div class="welcome"><img src="logo.png" alt="Royal Aquatic Inc."><p class="sub" style="font-size:17px" id="tagline">${t('tagline')}</p>${langSwitch()}
   ${connected?'':`<p class="notice" id="not-connected">${t('notConnected')}</p>`}
-  <div class="acts"><button data-a="signup" ${connected?'':'disabled'}>${t('signup')}</button><button class="ghost" data-a="login" ${connected?'':'disabled'}>${t('login')}</button><button class="link" data-a="contact" style="width:100%">${t('contact')}</button></div></div>`;
+  <div class="acts"><button data-a="signup" ${connected?'':'disabled'}>${t('signup')}</button><button class="ghost" data-a="login" ${connected?'':'disabled'}>${t('login')}</button><button class="ghost" data-a="guest" ${connected?'':'disabled'}>${t('guest')}</button><button class="link" data-a="contact" style="width:100%">${t('contact')}</button></div></div>`;
 }
 
 function vBook(){
@@ -543,7 +544,12 @@ function render(){
   const y=window.scrollY,ae=document.activeElement&&document.activeElement.id;
   const keep={};document.querySelectorAll('input,select,textarea').forEach(el=>{if(el.id&&el.type!=='radio'&&el.type!=='password')keep[el.id]=el.type==='checkbox'?el.checked:el.value});
   const banner=`<div class="banner">${t('pilot')}</div>`;
-  if(S.recovery||(!uid&&!S.contact)){app.innerHTML=banner+welcome()}
+  if(S.recovery||(!uid&&!S.contact&&!S.guest)||(!uid&&(S.signup||S.login||S.forgot))){app.innerHTML=banner+welcome()}
+  else if(!uid&&S.guest&&!S.contact){
+    if(!['packages','shop'].includes(S.tab))S.tab='packages';
+    const gt=[['packages','packages'],['shop','shop']];
+    app.innerHTML=banner+hdr(`<button class="small" data-a="signup">${t('signup')}</button><button class="link" data-a="login">${t('login')}</button>${langSwitch()}`)+`<main><div class="card" style="border:2px solid var(--blue)"><p style="margin:0">${esc(t('guestNote'))}</p></div><div class="chips">${gt.map(([k,lab])=>`<button class="chip ${S.tab===k?'on':''}" data-tab="${k}">${esc(t('tabs')[k])}</button>`).join('')}</div>${S.tab==='shop'?vShop():vPackages()}<button class="link" data-a="contact" style="width:100%;margin-top:8px">${t('contact')}</button></main>`;
+  }
   else if(S.contact){app.innerHTML=banner+hdr(langSwitch())+`<main>${vContact()}</main>`}
   else if(S.quote){app.innerHTML=banner+hdr()+`<main>${vQuote()}</main>`}
   else if(S.staff&&isStaff()){app.innerHTML=banner+hdr(`<span class="pill">${t('management')}</span>`)+`<main>${vStaff()}</main>`}
@@ -564,10 +570,12 @@ const go=fn=>{S.err='';fn();render()};
 /* ---------- actions ---------- */
 app.addEventListener('click',async e=>{
   const el=e.target.closest('[data-tab],[data-a]');if(!el)return;
+  if(el.dataset.tab&&!uid&&S.guest&&!['packages','shop'].includes(el.dataset.tab)){toast(t('guestNeed'));return go(()=>S.signup=true)}
   if(el.dataset.tab){go(()=>{S.tab=el.dataset.tab;S.pay=null;S.quote=null});window.scrollTo(0,0);return}
   const a=el.dataset.a,id=el.dataset.id;
   if(a==='lang'){S.lang=el.dataset.l;ls.set('ra_lang',S.lang);return render()}
   if(a==='signup')return go(()=>S.signup=true);
+  if(a==='guest'){S.guest=true;S.tab='packages';await loadAll();window.scrollTo(0,0);return}
   if(a==='login')return go(()=>S.login=true);
   if(a==='forgot')return go(()=>{S.login=false;S.forgot=true});
   if(a==='back')return go(()=>{S.signup=S.login=S.forgot=false});
@@ -608,6 +616,7 @@ app.addEventListener('click',async e=>{
     if(P.method!=='Cash'&&!ref)return toast(t('needRef'));
     const prior=D.payments.filter(p=>p.learner_id===P.learnerId&&p.pkg==='B'&&p.plan==='month'&&p.status!=='declined').length;
     if(await ins('payments',{family_id:uid,learner_id:P.learnerId,pkg:P.pkg,plan:P.plan||'',amount:P.amount,sessions:P.sessions,method:P.method,ref,status:'pending',month:P.pkg==='B'&&P.plan==='month'?prior+1:0})){toast(t('paySent'));S.pay=null;S.tab='account';await loadAll()}return}
+  if(a==='order'&&!uid){toast(t('guestNeed'));return go(()=>S.signup=true)}
   if(a==='order'){const p=D.products.find(x=>x.id===id);if(await ins('orders',{family_id:uid,product_id:id,name:p.name,price:p.price,status:'open'})){toast(t('reserved',p.name));await loadAll()}return}
   /* management */
   if(a==='seen'){if(await upd('learners',id,{seen:true}))await loadAll();return}
@@ -641,6 +650,7 @@ app.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,v=k=
     const r=await sb.from('learners').insert({family_id:uid,name:v('r-name'),dob:dob||null,gender:v('r-gender'),level:v('r-level'),pkg:pkgSel,pref_days:S.prefDays,pref_time:v('r-time'),medical:v('r-med'),emergency_name:v('r-ec'),emergency_phone:v('r-ep'),terms_agreed:true,photo_consent:document.getElementById('r-photo').checked}).select().single();
     if(r.error)return toast(t('genericErr')+' ('+r.error.message+')');
     S.prefDays=[];f.reset();S.quote={learnerId:r.data.id,extra:0};await loadAll();window.scrollTo(0,0);return}
+  if(!uid&&['f-lg','f-pc','f-org'].includes(f.id)){toast(t('guestNeed'));return go(()=>S.signup=true)}
   const meP=me()||{},from=(meP.name||'')+' · '+(meP.phone||'');
   if(f.id==='f-lg'){if(await ins('requests',{type:'lifeguard',summary:`${v('lg-date')} ${v('lg-time')} · ${3+S.extra} h · ${v('lg-loc')} · ${money(15000+3000*S.extra)}`,from_text:from,done:false})){f.reset();toast(t('lgSent'));S.extra=0;render()}return}
   if(f.id==='f-pc'){if(await ins('requests',{type:'pool',summary:`${v('pc-loc')} · ${v('pc-det')}`,from_text:from,done:false})){f.reset();toast(t('quoteSent'))}return}
