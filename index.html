@@ -92,7 +92,7 @@ nav svg{width:24px;height:24px}
 </head>
 <body>
 <div id="app"><div class="welcome"><img src="logo.png" alt="Royal Aquatic Inc."><p class="sub">Loading…</p></div></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js"></script>
 <script>
 {
 /* ---------- language ---------- */
@@ -231,7 +231,7 @@ if(connected){try{sb=window.supabase.createClient(cfg.url,cfg.key)}catch(e){sb=n
 const isStaff=()=>!!(profile&&profile.role==='staff');
 
 const app=document.getElementById('app');
-const toast=m=>{const el=document.createElement('div');el.className='msg';el.setAttribute('role','status');el.textContent=m;document.body.appendChild(el);setTimeout(()=>el.remove(),2800)};
+const toast=m=>{const el=document.createElement('div');el.className='msg';el.setAttribute('role','status');el.textContent=m;document.body.appendChild(el);setTimeout(()=>el.remove(),m.includes('(')?9000:2800)};
 
 async function loadAll(){
   if(!sb||!uid){render();return}
@@ -250,8 +250,8 @@ async function loadCounts(){
   const m={};if(!r.error)for(const x of r.data||[])m[x.slot]=Number(x.n)||0;
   S.counts[S.bookDay]=m;
 }
-async function ins(tb,row){if(!sb){toast(t('notConnected'));return false}const r=await sb.from(tb).insert(row);if(r.error){toast(t('genericErr'));return false}return true}
-async function upd(tb,id,row){if(!sb){toast(t('notConnected'));return false}const r=await sb.from(tb).update(row).eq('id',id);if(r.error){toast(t('genericErr'));return false}return true}
+async function ins(tb,row){if(!sb){toast(t('notConnected'));return false}const r=await sb.from(tb).insert(row);if(r.error){toast(t('genericErr')+' ('+r.error.message+')');return false}return true}
+async function upd(tb,id,row){if(!sb){toast(t('notConnected'));return false}const r=await sb.from(tb).update(row).eq('id',id);if(r.error){toast(t('genericErr')+' ('+r.error.message+')');return false}return true}
 
 const me=()=>profile;
 const myLearners=()=>D.learners.filter(l=>l.family_id===uid).sort((a,b)=>tms(a.created_at)-tms(b.created_at));
@@ -627,14 +627,14 @@ app.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,v=k=
     S.signup=false;S.tab='register';uid=r.data.session.user.id;await loadAll();return}
   if(f.id==='f-login'){if(!sb)return toast(t('notConnected'));
     const r=await sb.auth.signInWithPassword({email:v('li-email').toLowerCase(),password:document.getElementById('li-pw').value});
-    if(r.error)return go(()=>S.err=t('badLogin'));
+    if(r.error)return go(()=>S.err=/invalid login/i.test(r.error.message)?t('badLogin'):r.error.message);
     S.login=false;S.tab='book';uid=r.data.session.user.id;await loadAll();return}
   if(f.id==='f-forgot'){if(!sb)return;await sb.auth.resetPasswordForEmail(v('fg-email'),{redirectTo:location.origin+location.pathname});toast(t('linkSent'));return go(()=>{S.forgot=false;S.login=true})}
   if(f.id==='f-newpw'){const r=await sb.auth.updateUser({password:document.getElementById('np-pw').value});if(r.error)return go(()=>S.err=r.error.message);toast(t('pwSaved'));S.recovery=false;await loadAll();return}
   if(f.id==='f-reg'){const dob=v('r-dob');if(ageOf(dob)!==''&&ageOf(dob)<2)return go(()=>S.err=t('tooYoung'));const pkgSel=v('r-pkg');if(!pkgSel)return go(()=>S.err=t('needPkg'));
     if(!sb)return toast(t('notConnected'));
     const r=await sb.from('learners').insert({family_id:uid,name:v('r-name'),dob:dob||null,gender:v('r-gender'),level:v('r-level'),pkg:pkgSel,pref_days:S.prefDays,pref_time:v('r-time'),medical:v('r-med'),emergency_name:v('r-ec'),emergency_phone:v('r-ep'),terms_agreed:true,photo_consent:document.getElementById('r-photo').checked}).select().single();
-    if(r.error)return toast(t('genericErr'));
+    if(r.error)return toast(t('genericErr')+' ('+r.error.message+')');
     S.prefDays=[];f.reset();S.quote={learnerId:r.data.id,extra:0};await loadAll();window.scrollTo(0,0);return}
   const meP=me()||{},from=(meP.name||'')+' · '+(meP.phone||'');
   if(f.id==='f-lg'){if(await ins('requests',{type:'lifeguard',summary:`${v('lg-date')} ${v('lg-time')} · ${3+S.extra} h · ${v('lg-loc')} · ${money(15000+3000*S.extra)}`,from_text:from,done:false})){f.reset();toast(t('lgSent'));S.extra=0;render()}return}
@@ -642,7 +642,7 @@ app.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,v=k=
   if(f.id==='f-org'){if(await ins('requests',{type:'org_'+v('o-type'),summary:`${v('o-name')} · ${v('o-num')} · ${v('o-ph')}`,from_text:from,done:false})){f.reset();toast(t('quoteSent'))}return}
   if(f.id==='f-msg'){const who=uid?from:`${v('m-name')} · ${v('m-phone')}`;if(await ins('requests',{type:'msg:'+v('m-topic'),summary:v('m-text'),from_text:who,done:false})){f.reset();toast(t('msgSent'));go(()=>S.contact=false)}return}
   if(f.id==='f-notice'){if(!sb)return toast(t('notConnected'));const cdv=S.nClosed?v('n-date'):'';
-    const r=await sb.from('announcements').insert({title:v('n-title'),body:v('n-body'),closed_date:cdv||null,active:true});if(r.error)return toast(t('genericErr'));
+    const r=await sb.from('announcements').insert({title:v('n-title'),body:v('n-body'),closed_date:cdv||null,active:true});if(r.error)return toast(t('genericErr')+' ('+r.error.message+')');
     let msg=t('noticePosted');
     if(cdv){const c=await sb.from('bookings').update({status:'cancelled'}).eq('date',cdv).eq('status','booked').select();if(!c.error)msg+=' '+t('cancelledN',(c.data||[]).length)}
     f.reset();S.nClosed=false;S.noticeMsg=msg;toast(t('noticePosted'));await loadAll();return}
